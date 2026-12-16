@@ -1,0 +1,63 @@
+relationship c0420a9b-6021-44be-aea5-39e15ba32c87
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FatoMetas.Competencia
+	toColumn: LocalDateTable_736b6e39-6fff-4eba-9d6d-ffe15dc5b63b.Date
+
+relationship 09684d05-7915-4333-91ae-6326ac45584d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimRCA.OcultarDesde
+	toColumn: LocalDateTable_f07f891a-224c-4bb3-a9a7-1c5c69f7b42b.Date
+
+relationship d9cacef2-1d23-46f6-a817-a7131a1632a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Feriados.Data
+	toColumn: LocalDateTable_9938fe4d-6f22-4c96-bacc-f1391384786f.Date
+
+relationship 0f3e5047-8989-46b9-85d0-e6e48b11a8a6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Controle.ImportadoEm
+	toColumn: LocalDateTable_83ef25c0-2781-4c1d-b0b9-c1d7d8d580be.Date
+
+relationship a04fd78d-879a-895b-e790-5b91b354a67c
+	fromColumn: Fato111.Data
+	toColumn: DimData.Data
+
+relationship d99d1ffd-5126-6c95-06a3-3c3ee67e5835
+	fromColumn: Fato322.Data
+	toColumn: DimData.Data
+
+relationship 12cd59a3-7e42-ac95-d816-1a8d8b0731ce
+	fromColumn: Fato335.Data
+	toColumn: DimData.Data
+
+relationship c1fd3f73-ba7a-afff-1d5a-256dd675dfd0
+	fromColumn: Controle.Data
+	toColumn: DimData.Data
+
+relationship abc1590c-c879-175e-c61b-db535d2bbb4a
+	fromColumn: Fato111.RCA
+	toColumn: DimRCA.RCA
+
+relationship afc81c39-ce23-154b-5b25-9d8efb525bc5
+	fromColumn: Fato322.RCA
+	toColumn: DimRCA.RCA
+
+relationship e87602a1-9ed6-2e2e-9b8c-f0ccc76a0af7
+	fromColumn: Fato335.RCA
+	toColumn: DimRCA.RCA
+
+relationship ecf7e8a2-f55e-9676-4538-f90a638f83dc
+	fromColumn: FatoMetas.RCA
+	toColumn: DimRCA.RCA
+
+relationship f6029a97-f3db-4894-a90a-3412250735f7
+	fromColumn: InteligenciaRCA.RCA
+	toColumn: DimRCA.RCA
+
+relationship 971c6a21-8031-4efd-af4f-69fb55bc2ca7
+	fromColumn: HistoricoV5.Competencia
+	toColumn: DimPeriodoV5.Competencia
+
+relationship 0cd49229-8866-4961-aa95-5b29c8659fa8
+	fromColumn: HistoricoV5.RCA
+	toColumn: DimRCA.RCA

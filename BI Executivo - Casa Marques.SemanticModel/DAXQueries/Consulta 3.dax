@@ -1,0 +1,13 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimRCA[RCA],
+    DimRCA[Nome],
+    TREATAS(
+        {DATE(2026,12,15)},
+        DimData[Data]
+    ),
+    "Meta", [Meta mensal],
+    "Faturamento", [Faturamento líquido],
+    "Carteira", [Carteira]
+)
+ORDER BY [Faturamento] DESC

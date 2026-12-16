@@ -1,0 +1,22 @@
+expression CaminhoArquivo = "H:\Meu Drive\CENTRAL DE ANALISE COMERCIAL\Analise Comercial - C Marques.xlsm"
+	lineageTag: 2e57f909-d709-42e9-8f59-8b18fbe1660b
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression FonteExcel =
+		let
+		    Fonte = Excel.Workbook(
+		        File.Contents(CaminhoArquivo),
+		        null,
+		        true
+		    )
+		in
+		    Fonte
+	lineageTag: 0c11926f-c9ca-4e93-98fe-a7eb1fc54deb
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

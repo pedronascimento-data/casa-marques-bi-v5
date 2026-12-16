@@ -1,0 +1,14 @@
+# Power BI local state/data cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/*.abf
+# Never commit production spreadsheets, operational exports or backup data
+*.xls
+*.xlsx
+*.xlsm
+*.pbix
+*.csv
+*.pdf
+*.bak
+Backup_*
+~$*

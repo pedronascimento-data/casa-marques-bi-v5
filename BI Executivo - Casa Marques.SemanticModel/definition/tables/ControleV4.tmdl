@@ -1,0 +1,512 @@
+table ControleV4
+	lineageTag: 6fb85d19-951c-4b0b-918a-89afafa6f333
+
+	measure 'V4 Referência' = SELECTEDVALUE(ControleV4[Referencia])
+		formatString: dd/MM/yyyy
+		displayFolder: 09 - Inteligência V4
+		lineageTag: a075b9ec-ed33-4ed8-83c9-91bb4e6d72d3
+
+	measure 'V4 Fotografia válida' = NOT ISBLANK([V4 Referência]) && [V4 Referência] = SELECTEDVALUE(ControleV4[ReferenciaPainel])
+		displayFolder: 09 - Inteligência V4
+		lineageTag: a303c4e2-fc42-47a4-b280-925788e7dbdc
+
+	measure 'V4 Status' =
+			VAR esperado = SELECTEDVALUE(ControleV4[AtivosPainel])
+			VAR n = CALCULATE(COUNTROWS(InteligenciaRCA), REMOVEFILTERS(InteligenciaRCA), REMOVEFILTERS(DimRCA)) + 0
+			RETURN SWITCH(TRUE(), NOT [V4 Fotografia válida], "REVISAR DATA", SELECTEDVALUE(ControleV4[ValidaParametros]) <> "OK", "REVISAR PARÂMETROS", SELECTEDVALUE(ControleV4[AtivosNaoRepresentados]) > 0 || n <> esperado, "REVISAR CADASTRO", SELECTEDVALUE(ControleV4[Status111]) <> "OK" || SELECTEDVALUE(ControleV4[Status322]) <> "OK" || SELECTEDVALUE(ControleV4[Status335]) <> "OK", "ROTINAS PENDENTES", "OK")
+		displayFolder: 09 - Inteligência V4
+		lineageTag: d0f87a2a-52b9-4786-88ba-7fea054080b0
+
+	measure 'V4 Cor status' = IF([V4 Status] = "OK", "#22744E", "#B5192B")
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 14ba9198-d672-47a0-b141-496be5e68f7d
+
+	measure 'V4 RCAs' = IF([V4 Fotografia válida], COUNTROWS(InteligenciaRCA) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 31f5111e-a067-4c9e-871d-2c626bbf4b4f
+
+	measure 'V4 Alto risco crítico' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, InteligenciaRCA[Classe] IN {"CRÍTICO","ALTO RISCO"})) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 03860456-4ff9-418e-838b-f88634861ae7
+
+	measure 'V4 Atenção' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, InteligenciaRCA[Classe] = "ATENÇÃO")) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 338ac955-6f74-44d5-8738-a9820d19a0e9
+
+	measure 'V4 No ritmo superação' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, InteligenciaRCA[Classe] IN {"NO RITMO","SUPERAÇÃO"})) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 8ca3fef8-9271-4b9f-8f00-8b5a9c9f9ef9
+
+	measure 'V4 Sem meta' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, InteligenciaRCA[Classe] = "SEM META")) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 7c2f3ac0-1628-44f1-9414-854d76ac8bd0
+
+	measure 'V4 Sem base erro' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, InteligenciaRCA[Classe] IN {"SEM 111","META DUPLICADA","SEM RITMO","PARÂMETROS INVÁLIDOS"})) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: c82bc9ec-4fbe-48cc-8a96-98fc41551b92
+
+	measure 'V4 Fila' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, NOT ISBLANK(InteligenciaRCA[OrdemPrioridade]))) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: c57dc467-dc97-4840-92b6-1f7ead4ad603
+
+	measure 'V4 RCAs projetáveis' = IF([V4 Fotografia válida], COUNTROWS(FILTER(InteligenciaRCA, NOT ISBLANK(InteligenciaRCA[Base]))) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 831b6d3f-a556-49f2-95c9-1a05435c215e
+
+	measure 'V4 Ritmo comparável' =
+			VAR r = FILTER(InteligenciaRCA, InteligenciaRCA[Status111] = "OK" && InteligenciaRCA[MetaMensal] > 0 && NOT ISBLANK(InteligenciaRCA[Liquido]) && InteligenciaRCA[MetaProporcional] > 0)
+			RETURN IF([V4 Fotografia válida], DIVIDE(SUMX(r, InteligenciaRCA[Liquido]), SUMX(r, InteligenciaRCA[MetaProporcional])))
+		formatString: 0.0%
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 0cfe5916-00d2-444d-8303-71e54b5b9f39
+
+	measure 'V4 Cor ritmo' =
+			VAR r = [V4 Ritmo comparável]
+			RETURN SWITCH(TRUE(), ISBLANK(r) || SELECTEDVALUE(ControleV4[ValidaParametros]) <> "OK", "#6B7F95", r > SELECTEDVALUE(ControleV4[LimiteSuperacao]), "#173F7D", r >= SELECTEDVALUE(ControleV4[LimiteNoRitmo]), "#22744E", r >= SELECTEDVALUE(ControleV4[LimiteAtencao]), "#BD893D", r >= SELECTEDVALUE(ControleV4[LimiteAltoRisco]), "#BA5B14", "#B5192B")
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 827a6992-9b31-40b8-8ca3-ed85a65d1045
+
+	measure 'V4 Cor classe' = SWITCH(SELECTEDVALUE(InteligenciaRCA[Classe]), "CRÍTICO", "#B5192B", "ALTO RISCO", "#BA5B14", "ATENÇÃO", "#BD893D", "NO RITMO", "#22744E", "SUPERAÇÃO", "#173F7D", "SEM META", "#8C9AAC", "#66768A")
+		displayFolder: 09 - Inteligência V4
+		lineageTag: ccb91d39-af13-42c9-86f1-64186fb1305b
+
+	measure 'V4 Quantidade por alerta' =
+			VAR termo = SELECTEDVALUE(DimAlertaV4[Termo])
+			VAR pendente = SWITCH(termo, "Cobertura abaixo do ritmo", SELECTEDVALUE(ControleV4[Status111]) <> "OK", "Mix abaixo do ritmo", SELECTEDVALUE(ControleV4[Status111]) <> "OK", "Devoluções elevadas", SELECTEDVALUE(ControleV4[Status111]) <> "OK", "Desaceleração", SELECTEDVALUE(ControleV4[Status111]) <> "OK", SELECTEDVALUE(ControleV4[Status335]) <> "OK")
+			RETURN IF([V4 Fotografia válida] && NOT ISBLANK(termo) && NOT pendente && SELECTEDVALUE(ControleV4[ValidaParametros]) = "OK", COUNTROWS(FILTER(InteligenciaRCA, CONTAINSSTRING(COALESCE(InteligenciaRCA[Alertas], ""), termo))) + 0)
+		formatString: #,##0
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 3353839c-be89-4779-a680-f09d9aac422b
+
+	measure 'V4 Síntese' = IF(NOT [V4 Fotografia válida], "Referência inconsistente. Atualize e salve a planilha.", FORMAT([V4 Alto risco crítico], "0") & " em alto risco/crítico  |  " & FORMAT([V4 Atenção], "0") & " em atenção  |  " & FORMAT([V4 No ritmo superação], "0") & " no ritmo/superação  |  " & FORMAT([V4 Sem meta], "0") & " sem meta  |  " & FORMAT([V4 Sem base erro], "0") & " com base/meta a revisar")
+		displayFolder: 09 - Inteligência V4
+		lineageTag: 8f14e017-56e6-4c77-bccd-0d4aa1e2b289
+
+	measure 'V4 Cobertura da projeção' = IF([V4 Fotografia válida], FORMAT([V4 RCAs projetáveis],"0") & " / " & FORMAT([V4 RCAs],"0"))
+		displayFolder: 09 - Inteligência V4
+		lineageTag: f796cdad-7ef9-45ce-8fe5-72dde2a863e9
+
+	measure 'V4 Líquido RCA' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[Liquido]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: f4b6f1ee-ba11-4119-8e26-ccc6df2912e9
+
+	measure 'V4 Meta RCA' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[MetaMensal]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 085ffb31-0638-45ed-aca1-be73bf2cc99c
+
+	measure 'V4 Falta proporcional' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[FaltaProporcional]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 896ed38e-0283-486e-9699-d9effe10df48
+
+	measure 'V4 Conservador RCA' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[Conservador]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: e1c964b4-3d4b-4e54-818f-adf1336d23da
+
+	measure 'V4 Base RCA' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[Base]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: b7fa8afa-239c-45da-abe9-e8470db4e522
+
+	measure 'V4 Otimista RCA' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[Otimista]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 86b96793-a5a5-4000-b938-26d116fc9e56
+
+	measure 'V4 Delta atual' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[DeltaAtual]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 487d0264-0bbd-4337-9ed3-78e669eebb7c
+
+	measure 'V4 Delta anterior' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[DeltaAnterior]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 953eed45-61b3-4e2f-9888-88741a13da39
+
+	measure 'V4 Valor bloqueado' = IF([V4 Fotografia válida], SUM(InteligenciaRCA[ValorBloqueado]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 47cf9a59-c500-4e60-ae82-da2ea1494b0c
+
+	measure 'V4 % cenário base' = IF(HASONEVALUE(InteligenciaRCA[RCA]), SELECTEDVALUE(InteligenciaRCA[AtingimentoProjetado]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: 8058cd69-e77e-4aa9-8d96-ab638433a799
+
+	measure 'V4 % ritmo RCA' = IF(HASONEVALUE(InteligenciaRCA[RCA]), SELECTEDVALUE(InteligenciaRCA[Ritmo]))
+		formatString: 0.0%
+		displayFolder: 09 - Inteligência V4
+		lineageTag: b554c5be-4ad7-4299-9692-b9e0cd1b4bae
+
+	measure 'V4 % variação' = IF(HASONEVALUE(InteligenciaRCA[RCA]), SELECTEDVALUE(InteligenciaRCA[VariacaoRitmo]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: 7bce49bd-8c95-4894-b98b-ec47b6e95d88
+
+	measure 'V4 Meta empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[MetaGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: e360f5f0-b2b9-43ec-b178-41e19871b73d
+
+	measure 'V4 Líquido empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[LiquidoGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 1addc758-464d-476f-9894-2de2386a7faf
+
+	measure 'V4 Ritmo empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[RitmoGeral]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: f6617463-9dc4-47b9-8fad-cf23f9e01db6
+
+	measure 'V4 Conservador empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[ConservadorGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 48b65841-cb39-4a87-b24f-aafdc70e042a
+
+	measure 'V4 Base empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[BaseGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: 499d03c1-a8a9-4d13-b383-f672dfa9bcef
+
+	measure 'V4 Otimista empresa' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[OtimistaGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 10 - Projeções V4
+		lineageTag: d504683d-def4-4d97-952f-7db799dc3f6a
+
+	measure 'V4 Dias restantes' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[DiasRestantes]))
+		formatString: 0
+		displayFolder: 10 - Projeções V4
+		lineageTag: 3fc702d6-1c16-4608-a196-56c78f2dc5d0
+
+	measure 'V4 Fator conservador' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[FatorConservador]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: 6e6c3e0e-fe95-4d51-8c87-d758e7e9e6f3
+
+	measure 'V4 Fator base' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[FatorBase]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: 89f67b1b-fd0b-4d87-b6a6-0ba09d98715d
+
+	measure 'V4 Fator otimista' = IF([V4 Fotografia válida], SELECTEDVALUE(ControleV4[FatorOtimista]))
+		formatString: 0.0%
+		displayFolder: 10 - Projeções V4
+		lineageTag: 8d6c68d7-8b45-4e34-b6a5-9961175b019b
+
+	measure 'V4 Fatores' = IF([V4 Fotografia válida], "Fatores: " & FORMAT([V4 Fator conservador], "0%") & " / " & FORMAT([V4 Fator base], "0%") & " / " & FORMAT([V4 Fator otimista], "0%"))
+		displayFolder: 10 - Projeções V4
+		lineageTag: 4f7a5cb4-5d49-4445-b369-20bc27b36252
+
+	column Referencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 850457c0-6930-4353-88d4-67a18f1848d6
+		summarizeBy: none
+		sourceColumn: Referencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferenciaPainel
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b08e6907-fbb6-4828-a90e-bd09a752865e
+		summarizeBy: none
+		sourceColumn: ReferenciaPainel
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasTotais
+		dataType: int64
+		formatString: 0
+		lineageTag: 774195f9-4862-41f5-bbbe-dd8e3784ea00
+		summarizeBy: none
+		sourceColumn: DiasTotais
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasDecorridos
+		dataType: int64
+		formatString: 0
+		lineageTag: 06914135-3d98-4ecd-952a-df9d3a56ec20
+		summarizeBy: none
+		sourceColumn: DiasDecorridos
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiasRestantes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d738cf3-a83e-446c-9b02-6d646b6b7b69
+		summarizeBy: none
+		sourceColumn: DiasRestantes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status111
+		dataType: string
+		lineageTag: 3209f662-48f8-4cc0-883f-9800d0661d7f
+		summarizeBy: none
+		sourceColumn: Status111
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status322
+		dataType: string
+		lineageTag: b033bcaf-7dbc-46e8-8eb1-017a278646dd
+		summarizeBy: none
+		sourceColumn: Status322
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status335
+		dataType: string
+		lineageTag: e3bb1213-d2ef-4441-9f80-830b5313d073
+		summarizeBy: none
+		sourceColumn: Status335
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidaParametros
+		dataType: string
+		lineageTag: 739a4406-b134-4d80-bfd9-372a1125f619
+		summarizeBy: none
+		sourceColumn: ValidaParametros
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatorConservador
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b9963db2-dd7a-4185-962b-80f0c1f03372
+		summarizeBy: none
+		sourceColumn: FatorConservador
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatorBase
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 325f2646-70e3-4e7f-ad5f-085bf11ed293
+		summarizeBy: none
+		sourceColumn: FatorBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatorOtimista
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f049be16-3cb4-4991-8220-73e0b15b9be5
+		summarizeBy: none
+		sourceColumn: FatorOtimista
+
+		annotation SummarizationSetBy = Automatic
+
+	column LimiteSuperacao
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e6c9c767-17f8-4356-bd6a-77d798d1e4c5
+		summarizeBy: none
+		sourceColumn: LimiteSuperacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column LimiteNoRitmo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 09166596-44f0-4fbd-b280-2f4d1ee31112
+		summarizeBy: none
+		sourceColumn: LimiteNoRitmo
+
+		annotation SummarizationSetBy = Automatic
+
+	column LimiteAtencao
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 53580b45-4fbe-4c2b-be8e-8d127cff974b
+		summarizeBy: none
+		sourceColumn: LimiteAtencao
+
+		annotation SummarizationSetBy = Automatic
+
+	column LimiteAltoRisco
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e3bdb058-051c-49bd-abbe-3aff35b97283
+		summarizeBy: none
+		sourceColumn: LimiteAltoRisco
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtivosPainel
+		dataType: int64
+		formatString: 0
+		lineageTag: 23b371d0-4af0-4448-af3e-b9c368772759
+		summarizeBy: none
+		sourceColumn: AtivosPainel
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtivosNaoRepresentados
+		dataType: int64
+		formatString: 0
+		lineageTag: a3e94f52-ed18-4ee7-9ccd-9452a11801a3
+		summarizeBy: none
+		sourceColumn: AtivosNaoRepresentados
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: c6177687-a802-4a4a-96c4-7a2f1bf2cb88
+		summarizeBy: none
+		sourceColumn: MetaGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column LiquidoGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 0ec46ff3-c362-4635-98d0-c77c5f3c4cce
+		summarizeBy: none
+		sourceColumn: LiquidoGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column RitmoGeral
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5642aa5b-69dd-46be-9659-0621bea22751
+		summarizeBy: none
+		sourceColumn: RitmoGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarteiraGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 9a023651-a861-4e1b-9180-7578536f95be
+		summarizeBy: none
+		sourceColumn: CarteiraGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConservadorGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: e0d26ad5-b8ec-43fa-97b8-4f64d13a2c65
+		summarizeBy: none
+		sourceColumn: ConservadorGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 5d96e28f-9217-4e05-a917-b3362e5ef5f5
+		summarizeBy: none
+		sourceColumn: BaseGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column OtimistaGeral
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 28ffaef7-2ae1-4760-8a57-d34109c5294c
+		summarizeBy: none
+		sourceColumn: OtimistaGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ControleV4 = m
+		mode: import
+		source =
+				let
+				    Central = FonteExcel{[Item="CENTRAL", Kind="Sheet"]}[Data],
+				    Painel = FonteExcel{[Item="INTELIGENCIA", Kind="Sheet"]}[Data],
+				    Parametros = FonteExcel{[Item="PARAM V4", Kind="Sheet"]}[Data],
+				    // Procura rótulos, não depende da primeira célula da área usada pelo Excel.
+				    Ler = (t as table, label as text, dr as number, dc as number) as any =>
+				        let
+				            rows = Table.ToRows(t),
+				            matches = List.Transform(rows, each List.Contains(_, label)),
+				            i = List.PositionOf(matches, true),
+				            j = if i < 0 then error "Rótulo V4 não encontrado: " & label else List.PositionOf(rows{i}, label),
+				            value = rows{i + dr}{j + dc}
+				        in
+				            if value = null or (Value.Is(value, type text) and Text.Trim(value) = "") then null else value,
+				    Dados = #table({"Referencia", "ReferenciaPainel", "DiasTotais", "DiasDecorridos", "DiasRestantes", "Status111", "Status322", "Status335", "ValidaParametros", "FatorConservador", "FatorBase", "FatorOtimista", "LimiteSuperacao", "LimiteNoRitmo", "LimiteAtencao", "LimiteAltoRisco", "AtivosPainel", "AtivosNaoRepresentados", "MetaGeral", "LiquidoGeral", "RitmoGeral", "CarteiraGeral", "ConservadorGeral", "BaseGeral", "OtimistaGeral"}, {{
+				        Ler(Central, "Data de referência", 0, 1),
+				        Ler(Painel, "REFERÊNCIA", 1, 0),
+				        Ler(Central, "Dias úteis totais", 0, 1),
+				        Ler(Central, "Dias úteis decorridos", 0, 1),
+				        Ler(Central, "Dias úteis restantes", 0, 1),
+				        Ler(Central, "Importação 111 na data", 0, 1),
+				        Ler(Central, "Importação 322 na data", 0, 1),
+				        Ler(Central, "Importação 335 na data", 0, 1),
+				        Ler(Parametros, "Validação dos parâmetros", 0, 1),
+				        Ler(Parametros, "Fator conservador", 0, 1),
+				        Ler(Parametros, "Fator base", 0, 1),
+				        Ler(Parametros, "Fator otimista", 0, 1),
+				        Ler(Parametros, "Superação (acima de)", 0, 1),
+				        Ler(Parametros, "No ritmo (a partir de)", 0, 1),
+				        Ler(Parametros, "Atenção (a partir de)", 0, 1),
+				        Ler(Parametros, "Alto risco (a partir de)", 0, 1),
+				        Ler(Painel, "RCAs ATIVOS NA ANÁLISE", 1, 0),
+				        Ler(Painel, "Ativos não representados", 0, 3),
+				        Ler(Painel, "META MENSAL | GERAL", 1, 0),
+				        Ler(Painel, "LÍQUIDO | GERAL", 1, 0),
+				        Ler(Painel, "RITMO | GERAL", 1, 0),
+				        Ler(Painel, "CARTEIRA | GERAL", 1, 0),
+				        Ler(Painel, "FECHAMENTO CONSERVADOR", 1, 0),
+				        Ler(Painel, "FECHAMENTO BASE", 1, 0),
+				        Ler(Painel, "FECHAMENTO OTIMISTA", 1, 0)
+				    }}),
+				    Tipos = Table.TransformColumnTypes(Dados, {
+				                {"Referencia", type date},
+				                {"ReferenciaPainel", type date},
+				                {"DiasTotais", Int64.Type},
+				                {"DiasDecorridos", Int64.Type},
+				                {"DiasRestantes", Int64.Type},
+				                {"Status111", type text},
+				                {"Status322", type text},
+				                {"Status335", type text},
+				                {"ValidaParametros", type text},
+				                {"FatorConservador", type number},
+				                {"FatorBase", type number},
+				                {"FatorOtimista", type number},
+				                {"LimiteSuperacao", type number},
+				                {"LimiteNoRitmo", type number},
+				                {"LimiteAtencao", type number},
+				                {"LimiteAltoRisco", type number},
+				                {"AtivosPainel", Int64.Type},
+				                {"AtivosNaoRepresentados", Int64.Type},
+				                {"MetaGeral", type number},
+				                {"LiquidoGeral", type number},
+				                {"RitmoGeral", type number},
+				                {"CarteiraGeral", type number},
+				                {"ConservadorGeral", type number},
+				                {"BaseGeral", type number},
+				                {"OtimistaGeral", type number}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

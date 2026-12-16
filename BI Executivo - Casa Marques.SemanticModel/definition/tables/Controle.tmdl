@@ -1,0 +1,662 @@
+table Controle
+	lineageTag: a9adb235-a6fa-4f23-954b-f0e1df7e6881
+
+	measure 'Data de referência' = MAX(Controle[Data])
+		formatString: dd/MM/yyyy
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: 47fbacae-fbaf-46c4-802b-8b3a2c92e62f
+
+	measure 'Importação 111' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "111") > 0, FALSE())
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: cfacce8e-a7d0-45e6-8823-fd80b000b1de
+
+	measure 'Última importação 111' = CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "111")
+		formatString: dd/MM/yyyy HH:mm:ss
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: b21f4bf9-c455-43c3-88fa-5dac31bf8381
+
+	measure 'Importação 322' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "322") > 0, FALSE())
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: 0eb72e71-cd5c-4252-aa32-28dfde51388a
+
+	measure 'Última importação 322' = CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "322")
+		formatString: dd/MM/yyyy HH:mm:ss
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: b5328d64-1d14-4882-aafd-88729197f169
+
+	measure 'Importação 335' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "335") > 0, FALSE())
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: 1188f46d-f546-473d-8e42-2b43fab90acb
+
+	measure 'Última importação 335' = CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "335")
+		formatString: dd/MM/yyyy HH:mm:ss
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: 29456e92-40ee-46c5-bd8d-d1fa46f36a78
+
+	measure 'Faturamento bruto' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Bruto]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: fc657d4d-54a8-4ac3-8fa2-d0da8bb6b124
+
+	measure 'Faturamento líquido' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 063fe458-38d9-40e6-bbd5-fe1191daa62c
+
+	measure 'Cobertura realizada' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 31a6d48e-f539-4eca-b58a-e5449b25dfd7
+
+	measure 'Mix realizado' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 47855817-fbbf-4060-8418-05fc99f6c046
+
+	measure Devoluções =
+			VAR d = [Data de referência]
+			VAR n = CALCULATE(COUNTROWS(Fato111), REMOVEFILTERS(DimData), Fato111[Data] = d)
+			RETURN IF([Importação 111] && n > 0, CALCULATE(SUM(Fato111[Devolucao]) + SUM(Fato111[DevAvulsa]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 6abd6cc0-c775-424f-8f1f-f87d041fdd56
+
+	measure Carteira =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 322], COALESCE(CALCULATE(SUM(Fato322[Carteira]), REMOVEFILTERS(DimData), Fato322[Data] = d), 0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: fab6f5e8-752b-4a30-9603-ca5f1cd63a07
+
+	measure 'Faturado mais carteira' = IF(NOT ISBLANK([Faturamento líquido]) && NOT ISBLANK([Carteira]), [Faturamento líquido] + [Carteira])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: aac9cb6b-405c-49bb-8af2-0ff38f826e7f
+
+	measure 'Valor médio por kg' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 111] && HASONEVALUE(DimRCA[RCA]), CALCULATE(SELECTEDVALUE(Fato111[MedioKg]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: a80c4cc4-b737-4260-9937-7d1fa5577d00
+
+	measure 'Meta mensal' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+			RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaFat]), FatoMetas[Competencia] = m, FatoMetas[MetaFat] > 0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 9817de0c-4c88-456b-b7c5-49a7963ba8fc
+
+	measure 'Meta cobertura' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+			RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaCob]), FatoMetas[Competencia] = m, FatoMetas[MetaCob] > 0))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: db97c035-6dd0-438e-901a-457b354de341
+
+	measure 'Meta mix' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+			RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaMix]), FatoMetas[Competencia] = m, FatoMetas[MetaMix] > 0))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: c08f5682-a89d-4e5c-a91f-94fab69eb4c4
+
+	measure 'Atingimento financeiro' = DIVIDE([Faturamento líquido], [Meta mensal])
+		formatString: 0.00%
+		displayFolder: 01 - Financeiro
+		lineageTag: 65d255b0-a614-426c-abe9-4cd6bb963076
+
+	measure 'Atingimento com carteira' = DIVIDE([Faturado mais carteira], [Meta mensal])
+		formatString: 0.00%
+		displayFolder: 01 - Financeiro
+		lineageTag: 51bec17a-cd29-4eb0-a9ec-cc0be6530541
+
+	measure 'Percentual devoluções' = DIVIDE([Devoluções], [Faturamento bruto])
+		formatString: 0.00%
+		displayFolder: 01 - Financeiro
+		lineageTag: 4736b891-f5e5-4f57-a9a8-e45dfd98a838
+
+	measure 'Atingimento cobertura' = DIVIDE([Cobertura realizada], [Meta cobertura])
+		formatString: 0.00%
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 3758697c-6593-43c8-aa3a-290ebc2b27be
+
+	measure 'Atingimento mix' = DIVIDE([Mix realizado], [Meta mix])
+		formatString: 0.00%
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 249a5d61-6bf2-404c-ab12-8b8656c34ab6
+
+	measure 'Saldo para meta' = IF(NOT ISBLANK([Meta mensal]) && NOT ISBLANK([Faturamento líquido]), MAX(0, [Meta mensal] - [Faturamento líquido]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 5d70d9b2-9b4b-4375-a91d-7a08a22f9757
+
+	measure 'Saldo com carteira' = IF(NOT ISBLANK([Meta mensal]) && NOT ISBLANK([Faturado mais carteira]), MAX(0, [Meta mensal] - [Faturado mais carteira]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 6d947c55-115f-4ea1-8bdf-bc3b1164861c
+
+	measure 'Clientes faltantes' = IF(NOT ISBLANK([Meta cobertura]) && NOT ISBLANK([Cobertura realizada]), MAX(0, [Meta cobertura] - [Cobertura realizada]))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 6a089af4-f55a-4fe3-a773-96eb391d3ce9
+
+	measure 'Mix faltante' = IF(NOT ISBLANK([Meta mix]) && NOT ISBLANK([Mix realizado]), MAX(0, [Meta mix] - [Mix realizado]))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: e2475bbe-7e06-4341-94d4-e07422de67ca
+
+	measure 'Dias úteis totais' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE())) + 0)
+		formatString: #,##0
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 49cba455-0a67-4f86-b941-6a8cb54cb7f1
+
+	measure 'Dias úteis decorridos' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE() && DimData[Data] <= d)) + 0)
+		formatString: #,##0
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 2a50d9d8-0063-47aa-88d0-0cb2dacfe434
+
+	measure 'Dias úteis incluindo hoje' =
+			VAR d = [Data de referência]
+			RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE() && DimData[Data] >= d)) + 0)
+		formatString: #,##0
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 722dd8ff-8f8e-4918-a6bf-7746082d040c
+
+	measure 'Dias úteis restantes' = IF(NOT ISBLANK([Data de referência]), [Dias úteis totais] - [Dias úteis decorridos])
+		formatString: #,##0
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 515adc8a-374d-42d2-a210-c6d304c56a45
+
+	measure 'Meta diária fixa' = DIVIDE([Meta mensal], [Dias úteis totais])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: ce55c148-5ea7-4fe9-b088-cb00c3729ab8
+
+	measure 'Meta diária necessária' = DIVIDE([Saldo para meta], [Dias úteis restantes])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: aad09177-a9d8-4ca0-9326-1a3ead52a4d4
+
+	measure 'Meta diária necessária com carteira' = DIVIDE([Saldo com carteira], [Dias úteis restantes])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: d8b74e67-c607-4995-91d6-904b80d2a50d
+
+	measure 'Média diária faturada' = DIVIDE([Faturamento líquido], [Dias úteis decorridos])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 274045f3-7602-43f1-9ed9-049fb8b0ca45
+
+	measure 'Meta proporcional' = IF(NOT ISBLANK([Meta diária fixa]), [Meta diária fixa] * [Dias úteis decorridos])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 6f7321b9-74ca-4dd1-84e5-53d33e377273
+
+	measure 'Projeção de fechamento' = IF(NOT ISBLANK([Média diária faturada]), [Média diária faturada] * [Dias úteis totais])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: 17c7d843-9f57-4d41-95d2-c82020ec3f92
+
+	measure 'Atingimento projetado' = DIVIDE([Projeção de fechamento], [Meta mensal])
+		formatString: 0.00%
+		displayFolder: 02 - Ritmo comercial
+		lineageTag: d885f3d4-729b-409f-bb0c-e5c09a14b5dc
+
+	measure 'Positivações necessárias por dia' =
+			VAR v = DIVIDE([Clientes faltantes], [Dias úteis restantes])
+			RETURN IF(NOT ISBLANK(v), ROUNDUP(v,0))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: ebdb751a-9472-47fa-8e38-95d8c2575b58
+
+	measure 'Mix necessário por dia' =
+			VAR v = DIVIDE([Mix faltante], [Dias úteis restantes])
+			RETURN IF(NOT ISBLANK(v), ROUNDUP(v,0))
+		formatString: #,##0
+		displayFolder: 03 - Cobertura e mix
+		lineageTag: 0b741b2b-4594-4e57-8a2a-4ea63f9ff6a9
+
+	measure 'Pedidos lançados no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[PedidoValor]), REMOVEFILTERS(DimData), Fato335[Data] = d),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: 86f98acc-36d6-4b4c-9c2b-9374609d2b68
+
+	measure 'Atendido válido no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: 5c0415f9-dba4-4829-9d76-5518f2dda0d4
+
+	measure 'Pedidos válidos no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Pedido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+		formatString: #,##0
+		displayFolder: 04 - Produtividade
+		lineageTag: 49355a6a-d2e6-4a24-b866-d704254485ee
+
+	measure 'Clientes distintos no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Cliente]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+		formatString: #,##0
+		displayFolder: 04 - Produtividade
+		lineageTag: 62296309-0ac6-49fb-90d8-dc58444b7bb8
+
+	measure 'Atendido bloqueado no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "B"),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: 71777571-6e80-483b-a804-70169437047f
+
+	measure 'Atendido faturado no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "F"),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: dbd67951-e7c5-496a-a23b-a27a7fc6d885
+
+	measure 'Atendido liberado no dia' =
+			VAR d = [Data de referência]
+			RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "L"),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: 8850719b-9fda-467f-a951-ce392c3f6281
+
+	measure 'Ticket médio por pedido' = DIVIDE([Atendido válido no dia], [Pedidos válidos no dia])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: 7aed67f8-fb89-4383-baed-808210334c23
+
+	measure 'Ticket médio por cliente' = DIVIDE([Atendido válido no dia], [Clientes distintos no dia])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: c3284e0d-16bc-4b20-9aee-4b66f760d5d8
+
+	measure 'Atendido válido no período' = IF(CALCULATE(COUNTROWS(Controle), Controle[Rotina] = "335") > 0, COALESCE(CALCULATE(SUM(Fato335[Atendido]), Fato335[Status] IN {"F","L"}),0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 04 - Produtividade
+		lineageTag: d4cc49ad-1a36-4f42-80a0-a02f4cd82825
+
+	measure 'Clientes distintos no período' = IF(CALCULATE(COUNTROWS(Controle), Controle[Rotina] = "335") > 0, COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Cliente]), Fato335[Status] IN {"F","L"}),0))
+		formatString: #,##0
+		displayFolder: 04 - Produtividade
+		lineageTag: 2aef4b2a-3fd1-4a65-89db-06820cc16166
+
+	measure 'Evolução diária líquida' =
+			VAR d = [Data de referência]
+			VAR atual = [Faturamento líquido]
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < d && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR anterior = CALCULATE([Faturamento líquido], REMOVEFILTERS(DimData), DimData[Data] = ant)
+			RETURN IF(NOT ISBLANK(atual), IF(MONTH(ant) <> MONTH(d) || YEAR(ant) <> YEAR(d), atual, IF(NOT ISBLANK(anterior), atual - anterior)))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: adeb5237-2474-4aee-8e83-083634f4460e
+
+	measure 'Faturamento com meta' =
+			VAR d = [Data de referência]
+			VAR m = DATE(YEAR(d), MONTH(d), 1)
+			VAR rc = CALCULATETABLE(VALUES(FatoMetas[RCA]), FatoMetas[Competencia] = m, FatoMetas[MetaFat] > 0)
+			RETURN IF(NOT ISBLANK(d), CALCULATE([Faturamento líquido], KEEPFILTERS(TREATAS(rc, DimRCA[RCA]))))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 0dc8c509-b72a-4f8d-b064-034b2d2addcc
+
+	measure 'Faturamento sem meta' = IF(NOT ISBLANK([Faturamento líquido]), [Faturamento líquido] - COALESCE([Faturamento com meta],0))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 01 - Financeiro
+		lineageTag: 8740b03d-b56f-4471-b209-b681714ff857
+
+	measure 'Atingimento de RCAs com meta' = DIVIDE([Faturamento com meta], [Meta mensal])
+		formatString: 0.00%
+		displayFolder: 01 - Financeiro
+		lineageTag: 1eb469e1-4c5f-4619-9842-d014ac6b30dc
+
+	measure 'RCAs com faturamento sem meta' = COUNTROWS(FILTER(VALUES(DimRCA[RCA]), NOT ISBLANK([Faturamento líquido]) && ISBLANK([Meta mensal]))) + 0
+		formatString: #,##0
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: 7958baba-ae60-4bdf-81cc-7c6e17f18825
+
+	measure 'RCAs com meta sem base 111' = COUNTROWS(FILTER(VALUES(DimRCA[RCA]), NOT ISBLANK([Meta mensal]) && ISBLANK([Faturamento líquido]))) + 0
+		formatString: #,##0
+		displayFolder: 06 - Qualidade dos dados
+		lineageTag: a083f235-9cfc-4e1e-9c1c-9e9493720f80
+
+	measure 'Ranking faturamento' = IF(NOT ISBLANK([Faturamento líquido]), RANKX(FILTER(ALLSELECTED(DimRCA), NOT ISBLANK([Faturamento líquido])), [Faturamento líquido],,DESC,DENSE))
+		formatString: #,##0
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 0131933d-f6be-4eb4-99d7-0de84e3c7b9a
+
+	measure 'Ranking atingimento' = IF(NOT ISBLANK([Atingimento financeiro]), RANKX(FILTER(ALLSELECTED(DimRCA), NOT ISBLANK([Atingimento financeiro])), [Atingimento financeiro],,DESC,DENSE))
+		formatString: #,##0
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 9f7ed65f-c3fc-4cc5-a404-0bab0302702d
+
+	measure 'Participação no faturamento' = DIVIDE([Faturamento líquido], CALCULATE([Faturamento líquido], ALLSELECTED(DimRCA)))
+		formatString: 0.00%
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 83fedd13-fd0f-4fa2-a8d8-e83bd522f01a
+
+	measure 'Líquido mensal disponível' =
+			VAR d = CALCULATE(MAX(Fato111[Data]), REMOVEFILTERS(DimRCA))
+			RETURN IF(NOT ISBLANK(d), CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 580aa564-f8f4-4974-93ab-9a4bf22d007a
+
+	measure 'Faturamento anual disponível' = SUMX(VALUES(DimData[Competencia]), [Líquido mensal disponível])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 15c5c17f-c3e0-4d2b-944e-816ae75ae7e8
+
+	measure 'Líquido mês anterior' = CALCULATE([Líquido mensal disponível], DATEADD(DimData[Data], -1, MONTH))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 1b59ad5f-42ee-45c5-b7f1-bd0813e9abbf
+
+	measure 'Crescimento mensal' =
+			VAR a = [Líquido mensal disponível]
+			VAR b = [Líquido mês anterior]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b) && b <> 0, DIVIDE(a-b,b))
+		formatString: 0.00%
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 49c1c5fc-a624-44c1-add6-33c3d7ffdfb7
+
+	measure 'Líquido mesmo mês ano anterior' = CALCULATE([Líquido mensal disponível], DATEADD(DimData[Data], -1, YEAR))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 1abb69a0-35d4-460a-8387-a70b62f11ced
+
+	measure 'Meta semanal' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d),MONTH(d),1), SELECTEDVALUE(DimData[Competencia]))
+			VAR total = COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = m && DimData[DiaUtil] = TRUE()))
+			VAR dias = CALCULATE(COUNTROWS(DimData), DimData[DiaUtil] = TRUE())
+			RETURN IF(HASONEVALUE(DimData[Competencia]), DIVIDE([Meta mensal], total) * dias)
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 53908793-27fd-461f-884d-ed4e2084746c
+
+	measure 'Faturamento líquido semanal' =
+			VAR d = [Data de referência]
+			VAR ini = MIN(DimData[Data])
+			VAR m = SELECTEDVALUE(DimData[Competencia])
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR atual = CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+			VAR anterior = CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+			RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: b78c684a-9870-40a4-8f3d-e2bbbb5ac257
+
+	measure 'Evolução semanal cobertura' =
+			VAR d = [Data de referência]
+			VAR ini = MIN(DimData[Data])
+			VAR m = SELECTEDVALUE(DimData[Competencia])
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR atual = CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+			VAR anterior = CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+			RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+		formatString: #,##0
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 0fc0711a-6254-43bb-9e59-44cb0a57b70c
+
+	measure 'Evolução semanal mix' =
+			VAR d = [Data de referência]
+			VAR ini = MIN(DimData[Data])
+			VAR m = SELECTEDVALUE(DimData[Competencia])
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR atual = CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+			VAR anterior = CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+			RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+		formatString: #,##0
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: 217fe696-9c64-49fe-9779-03bf3996771a
+
+	measure 'Atingimento semanal' = DIVIDE([Faturamento líquido semanal], [Meta semanal])
+		formatString: 0.00%
+		displayFolder: 05 - Evolução e rankings
+		lineageTag: cd3057f3-25dc-472e-a2cf-0da5882f266d
+
+	measure 'Diferença pedido e atendido' = IF(NOT ISBLANK([Pedidos lançados no dia]) && NOT ISBLANK([Atendido válido no dia]), [Pedidos lançados no dia] - [Atendido válido no dia])
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 837818ce-2a1b-468b-9159-c9885f90ffc0
+
+	measure 'Percentual atendimento diário' = DIVIDE([Atendido válido no dia], [Pedidos lançados no dia])
+		formatString: 0.00%
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: c9784059-7ff1-45d4-a7cd-69b2ca820d09
+
+	measure 'Atingimento diário fixo' = DIVIDE([Atendido válido no dia], [Meta diária fixa])
+		formatString: 0.00%
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 0fb94f4b-d03e-42a2-92b8-dcb8782b5c73
+
+	measure 'Meta diária fixa cobertura' = DIVIDE([Meta cobertura], [Dias úteis totais])
+		formatString: 0.0
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 0e613e5d-fe86-43e5-ba4d-f365c5194e9b
+
+	measure 'Atingimento diário cobertura' = DIVIDE([Clientes distintos no dia], [Meta diária fixa cobertura])
+		formatString: 0.00%
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 18fb5ca1-0abb-4851-bc3b-bad7ad9261e0
+
+	measure 'Meta necessária faturamento início do dia' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1))
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < d && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR anterior = IF(ant < m || ISBLANK(ant), 0, CALCULATE([Faturamento líquido], REMOVEFILTERS(DimData), DimData[Data] = ant))
+			RETURN IF(NOT ISBLANK(d) && NOT ISBLANK([Meta mensal]) && NOT ISBLANK(anterior), DIVIDE(MAX(0,[Meta mensal]-anterior),[Dias úteis incluindo hoje]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 4db8bc83-b596-4ead-9143-a5a8ff5cf9e7
+
+	measure 'Atingimento diário necessário' = DIVIDE([Atendido válido no dia], [Meta necessária faturamento início do dia])
+		formatString: 0.00%
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 1a939fac-2209-42bc-9454-1c5a018f7d23
+
+	measure 'Saldo meta necessária do dia' = IF(NOT ISBLANK([Meta necessária faturamento início do dia]) && NOT ISBLANK([Atendido válido no dia]), MAX(0, [Meta necessária faturamento início do dia] - [Atendido válido no dia]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 69856bd9-b05c-4112-9667-184ef7fa631a
+
+	measure 'Meta necessária cobertura início do dia' =
+			VAR d = [Data de referência]
+			VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1))
+			VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < d && DimData[DiaUtil] = TRUE()), DimData[Data])
+			VAR anterior = IF(ant < m || ISBLANK(ant), 0, CALCULATE([Cobertura realizada], REMOVEFILTERS(DimData), DimData[Data] = ant))
+			RETURN IF(NOT ISBLANK(d) && NOT ISBLANK([Meta cobertura]) && NOT ISBLANK(anterior), ROUNDUP(DIVIDE(MAX(0,[Meta cobertura]-anterior),[Dias úteis incluindo hoje]),0))
+		formatString: #,##0
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 032f2b4d-cde4-478f-b3f2-fe0fef12a27f
+
+	measure 'Cor ritmo financeiro' = IF(ISBLANK([Faturamento líquido]) || ISBLANK([Meta proporcional]), "#8298A8", IF([Faturamento líquido] >= [Meta proporcional], "#22744E", "#B44A52"))
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 5faa4334-9aac-4ebd-8849-b06e5b5632c6
+
+	measure 'Cor projeção' = IF(ISBLANK([Atingimento projetado]), "#8298A8", IF([Atingimento projetado] >= 1, "#22744E", "#B44A52"))
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 29ab6e6d-8b03-44ac-b001-e15bc7e01c9e
+
+	measure 'Cor ritmo cobertura' = IF(ISBLANK([Atingimento cobertura]) || ISBLANK([Dias úteis totais]), "#8298A8", IF([Atingimento cobertura] >= DIVIDE([Dias úteis decorridos], [Dias úteis totais]), "#22744E", "#B44A52"))
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 19893797-42df-4816-bc70-6d320bf4d14f
+
+	measure 'Cor ritmo mix' = IF(ISBLANK([Atingimento mix]) || ISBLANK([Dias úteis totais]), "#8298A8", IF([Atingimento mix] >= DIVIDE([Dias úteis decorridos], [Dias úteis totais]), "#22744E", "#B44A52"))
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 7b51df2e-71bd-44c8-8950-27c8484298f4
+
+	measure 'Meses com meta atingida' = SUMX(VALUES(DimData[Competencia]), VAR v = [Líquido mensal disponível] VAR m = [Meta mensal] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(m) && v >= m, 1, 0))
+		formatString: #,##0
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 3e28d720-5ef4-4363-955b-52ae7f856c74
+
+	measure 'Crescimento mensal referência' = VAR d = [Data de referência] RETURN IF(NOT ISBLANK(d), CALCULATE([Crescimento mensal], REMOVEFILTERS(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1)))
+		formatString: 0.00%
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 623289b6-40dc-449b-aa48-53a043012373
+
+	measure 'Líquido ano anterior referência' = VAR d = [Data de referência] RETURN IF(NOT ISBLANK(d), CALCULATE([Líquido mesmo mês ano anterior], REMOVEFILTERS(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1)))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: 07 - Complementos BI executivo
+		lineageTag: 01267aba-8e69-457f-b652-e8c316752104
+
+	measure 'Objetivo percentual' = 1
+		formatString: 0%
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 9ba39821-8938-41c3-9eae-ee06c959e81e
+
+	measure 'Escala financeira' = MAX(1, COALESCE([Atingimento financeiro],0))
+		formatString: 0%
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 209f497c-d641-4736-a395-d332dcea1eb8
+
+	measure 'Escala carteira' = MAX(1, COALESCE([Atingimento com carteira],0))
+		formatString: 0%
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 98f38ea2-ac51-4fb9-a1fb-9332cabeb236
+
+	measure 'Escala cobertura' = MAX(1, COALESCE([Atingimento cobertura],0))
+		formatString: 0%
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 8c27269d-5753-4ebe-9ae1-1c6aff068844
+
+	measure 'Escala mix' = MAX(1, COALESCE([Atingimento mix],0))
+		formatString: 0%
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 9706c5b2-4a79-48e9-9e69-6378b82ad6ee
+
+	measure 'RCA no relatório' = IF(HASONEVALUE(DimRCA[RCA]), SELECTEDVALUE(DimRCA[Nome]), "Selecione um RCA")
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 94bbe709-9051-4193-b8d1-dbc89bb2f1ac
+
+	measure 'Cor RCA no relatório' = IF(HASONEVALUE(DimRCA[RCA]), "#173F7D", "#B5192B")
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 577aaae2-2779-4e22-9a54-ce1e276593ec
+
+	measure 'Status 111' = IF(ISBLANK([Data de referência]), "SEM DATA", IF([Importação 111], "IMPORTADO", "PENDENTE"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 2034053e-b514-4223-b949-7c101032c20f
+
+	measure 'Cor status 111' = IF(ISBLANK([Data de referência]), "#6B7F95", IF([Importação 111], "#22744E", "#B5192B"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: defc4470-d891-453d-ab38-583f547f70a7
+
+	measure 'Status 322' = IF(ISBLANK([Data de referência]), "SEM DATA", IF([Importação 322], "IMPORTADO", "PENDENTE"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: ba960553-848d-407b-9c1b-18471b99fe5a
+
+	measure 'Cor status 322' = IF(ISBLANK([Data de referência]), "#6B7F95", IF([Importação 322], "#22744E", "#B5192B"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: a9c758c2-630e-46d8-9446-447a3f754457
+
+	measure 'Status 335' = IF(ISBLANK([Data de referência]), "SEM DATA", IF([Importação 335], "IMPORTADO", "PENDENTE"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: 724d9151-aa64-4079-9026-b4510b9abfb7
+
+	measure 'Cor status 335' = IF(ISBLANK([Data de referência]), "#6B7F95", IF([Importação 335], "#22744E", "#B5192B"))
+		displayFolder: 08 - Apresentação premium
+		lineageTag: f8180856-f854-419d-b400-cdafafff62ec
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 432de261-a79a-4d57-ba8e-b8b09860d0b1
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rotina
+		dataType: string
+		lineageTag: 952f9cf3-a7b5-471f-b4a6-151d5944ec7e
+		summarizeBy: none
+		sourceColumn: Rotina
+
+		annotation SummarizationSetBy = Automatic
+
+	column Registros
+		dataType: int64
+		formatString: 0
+		lineageTag: 1624a6ee-11e6-4012-943f-0da8eea78e7f
+		summarizeBy: sum
+		sourceColumn: Registros
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arquivo
+		dataType: string
+		lineageTag: 6c54033e-1972-47d3-aea0-4b4817392258
+		summarizeBy: none
+		sourceColumn: Arquivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImportadoEm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 04fe8fd0-cffa-4297-8470-5afc175db105
+		summarizeBy: none
+		sourceColumn: ImportadoEm
+
+		variation Variation
+			isDefault
+			relationship: 0f3e5047-8989-46b9-85d0-e6e48b11a8a6
+			defaultHierarchy: LocalDateTable_83ef25c0-2781-4c1d-b0b9-c1d7d8d580be.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Controle = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="tLog", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Data", "Rotina", "Registros",
+				        "Arquivo", "ImportadoEm"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each
+				        [Data] <> null and [Data] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Data", type date},
+				        {"Rotina", type text},
+				        {"Registros", Int64.Type},
+				        {"Arquivo", type text},
+				        {"ImportadoEm", type datetime}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,81 @@
+table ParametrosV5
+	lineageTag: 01476e98-d5d4-45eb-8e55-0f1edf2e8be7
+
+	column PesoFat
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 64e458cf-5fdf-4c83-b18f-ea3284f18ce6
+		summarizeBy: none
+		sourceColumn: PesoFat
+
+		annotation SummarizationSetBy = Automatic
+
+	column PesoCob
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a83de1c3-5544-47b7-ae78-5dcd9df184a1
+		summarizeBy: none
+		sourceColumn: PesoCob
+
+		annotation SummarizationSetBy = Automatic
+
+	column PesoMix
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e2e3b36d-27b8-4ca4-848b-31374477a126
+		summarizeBy: none
+		sourceColumn: PesoMix
+
+		annotation SummarizationSetBy = Automatic
+
+	column PesoDev
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4eb0c9d4-7bac-446e-a546-87d78a403bec
+		summarizeBy: none
+		sourceColumn: PesoDev
+
+		annotation SummarizationSetBy = Automatic
+
+	column PesoAtend
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 51f46992-a4ec-45cd-954d-bc186938fb55
+		summarizeBy: none
+		sourceColumn: PesoAtend
+
+		annotation SummarizationSetBy = Automatic
+
+	column LimiteDev
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5533fd7d-9842-4e83-bccf-ba3252e71348
+		summarizeBy: none
+		sourceColumn: LimiteDev
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinAtend
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b1f1b417-3639-4da6-b5e7-dcd6be02b39c
+		summarizeBy: none
+		sourceColumn: MinAtend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParametrosV5 = m
+		mode: import
+		source =
+				let
+				    Colunas = {"PesoFat", "PesoCob", "PesoMix", "PesoDev", "PesoAtend", "LimiteDev", "MinAtend"},
+				    Entrada = try FonteExcel{[Item="tParametrosV5",Kind="Table"]}[Data] otherwise #table(Colunas, {}),
+				    Cols = Table.SelectColumns(Entrada, Colunas, MissingField.UseNull),
+				    Limpar = Table.TransformColumns(Cols,List.Transform(Colunas, each {_, (v) => try Number.From(v, "pt-BR") otherwise null, type nullable number})),
+				    Dados = Table.SelectRows(Limpar, each List.NonNullCount(Record.FieldValues(_)) > 0)
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

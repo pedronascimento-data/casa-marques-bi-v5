@@ -1,0 +1,212 @@
+DEFINE
+    MEASURE 'Controle'[Data de referência] =
+        MAX(Controle[Data])
+    MEASURE 'Controle'[Importação 111] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "111") > 0, FALSE())
+    MEASURE 'Controle'[Última importação 111] =
+        CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "111")
+    MEASURE 'Controle'[Importação 322] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "322") > 0, FALSE())
+    MEASURE 'Controle'[Última importação 322] =
+        CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "322")
+    MEASURE 'Controle'[Importação 335] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), CALCULATE(COUNTROWS(Controle), REMOVEFILTERS(DimData), Controle[Data] = d, Controle[Rotina] = "335") > 0, FALSE())
+    MEASURE 'Controle'[Última importação 335] =
+        CALCULATE(MAX(Controle[ImportadoEm]), REMOVEFILTERS(DimData), Controle[Rotina] = "335")
+    MEASURE 'Controle'[Faturamento bruto] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Bruto]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Faturamento líquido] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Cobertura realizada] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Mix realizado] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 111], CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Devoluções] =
+        VAR d = [Data de referência]
+        VAR n = CALCULATE(COUNTROWS(Fato111), REMOVEFILTERS(DimData), Fato111[Data] = d)
+        RETURN IF([Importação 111] && n > 0, CALCULATE(SUM(Fato111[Devolucao]) + SUM(Fato111[DevAvulsa]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Carteira] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 322], COALESCE(CALCULATE(SUM(Fato322[Carteira]), REMOVEFILTERS(DimData), Fato322[Data] = d), 0))
+    MEASURE 'Controle'[Faturado mais carteira] =
+        IF(NOT ISBLANK([Faturamento líquido]) && NOT ISBLANK([Carteira]), [Faturamento líquido] + [Carteira])
+    MEASURE 'Controle'[Valor médio por kg] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 111] && HASONEVALUE(DimRCA[RCA]), CALCULATE(SELECTEDVALUE(Fato111[MedioKg]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Meta mensal] =
+        VAR d = [Data de referência]
+        VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+        RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaFat]), FatoMetas[Competencia] = m, FatoMetas[MetaFat] > 0))
+    MEASURE 'Controle'[Meta cobertura] =
+        VAR d = [Data de referência]
+        VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+        RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaCob]), FatoMetas[Competencia] = m, FatoMetas[MetaCob] > 0))
+    MEASURE 'Controle'[Meta mix] =
+        VAR d = [Data de referência]
+        VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d), MONTH(d), 1), SELECTEDVALUE(DimData[Competencia]))
+        RETURN IF(NOT ISBLANK(m), CALCULATE(SUM(FatoMetas[MetaMix]), FatoMetas[Competencia] = m, FatoMetas[MetaMix] > 0))
+    MEASURE 'Controle'[Atingimento financeiro] =
+        DIVIDE([Faturamento líquido], [Meta mensal])
+    MEASURE 'Controle'[Atingimento com carteira] =
+        DIVIDE([Faturado mais carteira], [Meta mensal])
+    MEASURE 'Controle'[Percentual devoluções] =
+        DIVIDE([Devoluções], [Faturamento bruto])
+    MEASURE 'Controle'[Atingimento cobertura] =
+        DIVIDE([Cobertura realizada], [Meta cobertura])
+    MEASURE 'Controle'[Atingimento mix] =
+        DIVIDE([Mix realizado], [Meta mix])
+    MEASURE 'Controle'[Saldo para meta] =
+        IF(NOT ISBLANK([Meta mensal]) && NOT ISBLANK([Faturamento líquido]), MAX(0, [Meta mensal] - [Faturamento líquido]))
+    MEASURE 'Controle'[Saldo com carteira] =
+        IF(NOT ISBLANK([Meta mensal]) && NOT ISBLANK([Faturado mais carteira]), MAX(0, [Meta mensal] - [Faturado mais carteira]))
+    MEASURE 'Controle'[Clientes faltantes] =
+        IF(NOT ISBLANK([Meta cobertura]) && NOT ISBLANK([Cobertura realizada]), MAX(0, [Meta cobertura] - [Cobertura realizada]))
+    MEASURE 'Controle'[Mix faltante] =
+        IF(NOT ISBLANK([Meta mix]) && NOT ISBLANK([Mix realizado]), MAX(0, [Meta mix] - [Mix realizado]))
+    MEASURE 'Controle'[Dias úteis totais] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE())) + 0)
+    MEASURE 'Controle'[Dias úteis decorridos] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE() && DimData[Data] <= d)) + 0)
+    MEASURE 'Controle'[Dias úteis incluindo hoje] =
+        VAR d = [Data de referência]
+        RETURN IF(NOT ISBLANK(d), COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = DATE(YEAR(d), MONTH(d), 1) && DimData[DiaUtil] = TRUE() && DimData[Data] >= d)) + 0)
+    MEASURE 'Controle'[Dias úteis restantes] =
+        IF(NOT ISBLANK([Data de referência]), [Dias úteis totais] - [Dias úteis decorridos])
+    MEASURE 'Controle'[Meta diária fixa] =
+        DIVIDE([Meta mensal], [Dias úteis totais])
+    MEASURE 'Controle'[Meta diária necessária] =
+        DIVIDE([Saldo para meta], [Dias úteis restantes])
+    MEASURE 'Controle'[Meta diária necessária com carteira] =
+        DIVIDE([Saldo com carteira], [Dias úteis restantes])
+    MEASURE 'Controle'[Média diária faturada] =
+        DIVIDE([Faturamento líquido], [Dias úteis decorridos])
+    MEASURE 'Controle'[Meta proporcional] =
+        IF(NOT ISBLANK([Meta diária fixa]), [Meta diária fixa] * [Dias úteis decorridos])
+    MEASURE 'Controle'[Projeção de fechamento] =
+        IF(NOT ISBLANK([Média diária faturada]), [Média diária faturada] * [Dias úteis totais])
+    MEASURE 'Controle'[Atingimento projetado] =
+        DIVIDE([Projeção de fechamento], [Meta mensal])
+    MEASURE 'Controle'[Positivações necessárias por dia] =
+        VAR v = DIVIDE([Clientes faltantes], [Dias úteis restantes])
+        RETURN IF(NOT ISBLANK(v), ROUNDUP(v,0))
+    MEASURE 'Controle'[Mix necessário por dia] =
+        VAR v = DIVIDE([Mix faltante], [Dias úteis restantes])
+        RETURN IF(NOT ISBLANK(v), ROUNDUP(v,0))
+    MEASURE 'Controle'[Pedidos lançados no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[PedidoValor]), REMOVEFILTERS(DimData), Fato335[Data] = d),0))
+    MEASURE 'Controle'[Atendido válido no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+    MEASURE 'Controle'[Pedidos válidos no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Pedido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+    MEASURE 'Controle'[Clientes distintos no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Cliente]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] IN {"F","L"}),0))
+    MEASURE 'Controle'[Atendido bloqueado no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "B"),0))
+    MEASURE 'Controle'[Atendido faturado no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "F"),0))
+    MEASURE 'Controle'[Atendido liberado no dia] =
+        VAR d = [Data de referência]
+        RETURN IF([Importação 335], COALESCE(CALCULATE(SUM(Fato335[Atendido]), REMOVEFILTERS(DimData), Fato335[Data] = d, Fato335[Status] = "L"),0))
+    MEASURE 'Controle'[Ticket médio por pedido] =
+        DIVIDE([Atendido válido no dia], [Pedidos válidos no dia])
+    MEASURE 'Controle'[Ticket médio por cliente] =
+        DIVIDE([Atendido válido no dia], [Clientes distintos no dia])
+    MEASURE 'Controle'[Atendido válido no período] =
+        IF(CALCULATE(COUNTROWS(Controle), Controle[Rotina] = "335") > 0, COALESCE(CALCULATE(SUM(Fato335[Atendido]), Fato335[Status] IN {"F","L"}),0))
+    MEASURE 'Controle'[Clientes distintos no período] =
+        IF(CALCULATE(COUNTROWS(Controle), Controle[Rotina] = "335") > 0, COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Fato335[Cliente]), Fato335[Status] IN {"F","L"}),0))
+    MEASURE 'Controle'[Evolução diária líquida] =
+        VAR d = [Data de referência]
+        VAR atual = [Faturamento líquido]
+        VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < d && DimData[DiaUtil] = TRUE()), DimData[Data])
+        VAR anterior = CALCULATE([Faturamento líquido], REMOVEFILTERS(DimData), DimData[Data] = ant)
+        RETURN IF(NOT ISBLANK(atual), IF(MONTH(ant) <> MONTH(d) || YEAR(ant) <> YEAR(d), atual, IF(NOT ISBLANK(anterior), atual - anterior)))
+    MEASURE 'Controle'[Faturamento com meta] =
+        VAR d = [Data de referência]
+        VAR m = DATE(YEAR(d), MONTH(d), 1)
+        VAR rc = CALCULATETABLE(VALUES(FatoMetas[RCA]), FatoMetas[Competencia] = m, FatoMetas[MetaFat] > 0)
+        RETURN IF(NOT ISBLANK(d), CALCULATE([Faturamento líquido], KEEPFILTERS(TREATAS(rc, DimRCA[RCA]))))
+    MEASURE 'Controle'[Faturamento sem meta] =
+        IF(NOT ISBLANK([Faturamento líquido]), [Faturamento líquido] - COALESCE([Faturamento com meta],0))
+    MEASURE 'Controle'[Atingimento de RCAs com meta] =
+        DIVIDE([Faturamento com meta], [Meta mensal])
+    MEASURE 'Controle'[RCAs com faturamento sem meta] =
+        COUNTROWS(FILTER(VALUES(DimRCA[RCA]), NOT ISBLANK([Faturamento líquido]) && ISBLANK([Meta mensal]))) + 0
+    MEASURE 'Controle'[RCAs com meta sem base 111] =
+        COUNTROWS(FILTER(VALUES(DimRCA[RCA]), NOT ISBLANK([Meta mensal]) && ISBLANK([Faturamento líquido]))) + 0
+    MEASURE 'Controle'[Ranking faturamento] =
+        IF(NOT ISBLANK([Faturamento líquido]), RANKX(FILTER(ALLSELECTED(DimRCA), NOT ISBLANK([Faturamento líquido])), [Faturamento líquido],,DESC,DENSE))
+    MEASURE 'Controle'[Ranking atingimento] =
+        IF(NOT ISBLANK([Atingimento financeiro]), RANKX(FILTER(ALLSELECTED(DimRCA), NOT ISBLANK([Atingimento financeiro])), [Atingimento financeiro],,DESC,DENSE))
+    MEASURE 'Controle'[Participação no faturamento] =
+        DIVIDE([Faturamento líquido], CALCULATE([Faturamento líquido], ALLSELECTED(DimRCA)))
+    MEASURE 'Controle'[Líquido mensal disponível] =
+        VAR d = CALCULATE(MAX(Fato111[Data]), REMOVEFILTERS(DimRCA))
+        RETURN IF(NOT ISBLANK(d), CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d))
+    MEASURE 'Controle'[Faturamento anual disponível] =
+        SUMX(VALUES(DimData[Competencia]), [Líquido mensal disponível])
+    MEASURE 'Controle'[Líquido mês anterior] =
+        CALCULATE([Líquido mensal disponível], DATEADD(DimData[Data], -1, MONTH))
+    MEASURE 'Controle'[Crescimento mensal] =
+        VAR a = [Líquido mensal disponível]
+        VAR b = [Líquido mês anterior]
+        RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b) && b <> 0, DIVIDE(a-b,b))
+    MEASURE 'Controle'[Líquido mesmo mês ano anterior] =
+        CALCULATE([Líquido mensal disponível], DATEADD(DimData[Data], -1, YEAR))
+    MEASURE 'Controle'[Meta semanal] =
+        VAR d = [Data de referência]
+        VAR m = IF(NOT ISBLANK(d), DATE(YEAR(d),MONTH(d),1), SELECTEDVALUE(DimData[Competencia]))
+        VAR total = COUNTROWS(FILTER(ALL(DimData), DimData[Competencia] = m && DimData[DiaUtil] = TRUE()))
+        VAR dias = CALCULATE(COUNTROWS(DimData), DimData[DiaUtil] = TRUE())
+        RETURN IF(HASONEVALUE(DimData[Competencia]), DIVIDE([Meta mensal], total) * dias)
+    MEASURE 'Controle'[Faturamento líquido semanal] =
+        VAR d = [Data de referência]
+        VAR ini = MIN(DimData[Data])
+        VAR m = SELECTEDVALUE(DimData[Competencia])
+        VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+        VAR atual = CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+        VAR anterior = CALCULATE(SUM(Fato111[Liquido]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+        RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+    MEASURE 'Controle'[Evolução semanal cobertura] =
+        VAR d = [Data de referência]
+        VAR ini = MIN(DimData[Data])
+        VAR m = SELECTEDVALUE(DimData[Competencia])
+        VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+        VAR atual = CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+        VAR anterior = CALCULATE(SUM(Fato111[Cobertura]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+        RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+    MEASURE 'Controle'[Evolução semanal mix] =
+        VAR d = [Data de referência]
+        VAR ini = MIN(DimData[Data])
+        VAR m = SELECTEDVALUE(DimData[Competencia])
+        VAR ant = MAXX(FILTER(ALL(DimData), DimData[Data] < ini && DimData[DiaUtil] = TRUE()), DimData[Data])
+        VAR atual = CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = d)
+        VAR anterior = CALCULATE(SUM(Fato111[Mix]), REMOVEFILTERS(DimData), Fato111[Data] = ant)
+        RETURN IF(NOT ISBLANK(m) && NOT ISBLANK(atual), IF(ant < m, atual, IF(NOT ISBLANK(anterior), atual-anterior)))
+    MEASURE 'Controle'[Atingimento semanal] =
+        DIVIDE([Faturamento líquido semanal], [Meta semanal])
+EVALUATE
+CALCULATETABLE(ROW(
+    "Meta", [Meta mensal],
+    "Liquido", [Faturamento líquido],
+    "Carteira", [Carteira],
+    "Atendido valido", [Atendido válido no dia],
+    "Clientes", [Clientes distintos no dia],
+    "Projecao", [Projeção de fechamento],
+    "Sem meta", [Faturamento sem meta]
+), DimData[Data] = DATE(2026,12,15))

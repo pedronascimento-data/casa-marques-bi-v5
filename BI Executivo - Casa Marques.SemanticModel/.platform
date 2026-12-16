@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BI Executivo - Casa Marques"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "903e4f01-04be-49b7-ad9f-0d02de177baa"
+  }
+}

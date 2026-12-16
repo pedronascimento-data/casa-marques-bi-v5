@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b70b976d10b04d63a97d",
+  "displayName": "07 — Relatório RCA",
+  "displayOption": "FitToPage",
+  "height": 1754,
+  "width": 1240,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'CasaMarques_Premium_7_20261215.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "CasaMarques_Premium_7_20261215.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "37caf097f7e740f78e82",
+      "target": "bb81f3b4b24741f08beb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "37caf097f7e740f78e82",
+      "target": "0c2de124d0ef45aa8d50",
+      "type": "NoFilter"
+    },
+    {
+      "source": "37caf097f7e740f78e82",
+      "target": "59b3e082895242d2a4f0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "37caf097f7e740f78e82",
+      "target": "7c245b10e6d8445f83ea",
+      "type": "NoFilter"
+    }
+  ]
+}

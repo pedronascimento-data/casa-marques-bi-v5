@@ -1,0 +1,140 @@
+table Fato111
+	lineageTag: 27c9d0b2-68bc-4a66-8ac0-41ae9b789142
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 764a2ae7-a423-41f2-9f15-9acd815e6c42
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: 405eb597-8fad-4c63-97b5-e5653f947430
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: ec7646e4-a3da-4502-94b3-c203592d89a9
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedioKg
+		dataType: double
+		lineageTag: 31f43e61-af02-4023-887f-afdce90a9f4d
+		summarizeBy: sum
+		sourceColumn: MedioKg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MetaWinThor
+		dataType: double
+		lineageTag: a92a47c4-d86f-43c9-ba2c-80decc8bcf02
+		summarizeBy: sum
+		sourceColumn: MetaWinThor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bruto
+		dataType: double
+		lineageTag: 018d91c1-0087-4cbe-b854-863c02091e58
+		summarizeBy: sum
+		sourceColumn: Bruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Devolucao
+		dataType: double
+		lineageTag: ad3fb6e7-23fe-477e-824d-b5b8131b7d08
+		summarizeBy: sum
+		sourceColumn: Devolucao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DevAvulsa
+		dataType: double
+		lineageTag: f079e02c-562d-4359-b03c-bb266eb2e5b2
+		summarizeBy: sum
+		sourceColumn: DevAvulsa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquido
+		dataType: double
+		lineageTag: ea093f39-00ad-4b14-a0a4-f0767207b9cf
+		summarizeBy: sum
+		sourceColumn: Liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cobertura
+		dataType: int64
+		formatString: 0
+		lineageTag: 0edfcde9-5ea7-4b20-830a-96717e29ce2a
+		summarizeBy: sum
+		sourceColumn: Cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mix
+		dataType: int64
+		formatString: 0
+		lineageTag: 92c7538f-0ab5-4c27-a14a-73c6900db067
+		summarizeBy: sum
+		sourceColumn: Mix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato111 = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="t_111", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Data", "RCA", "Nome", "MedioKg", "MetaWinThor",
+				        "Bruto", "Devolucao", "DevAvulsa", "Liquido",
+				        "Cobertura", "Mix"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each [Data] <> null and [Data] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Data", type date},
+				        {"RCA", Int64.Type},
+				        {"Nome", type text},
+				        {"MedioKg", type number},
+				        {"MetaWinThor", type number},
+				        {"Bruto", type number},
+				        {"Devolucao", type number},
+				        {"DevAvulsa", type number},
+				        {"Liquido", type number},
+				        {"Cobertura", Int64.Type},
+				        {"Mix", Int64.Type}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

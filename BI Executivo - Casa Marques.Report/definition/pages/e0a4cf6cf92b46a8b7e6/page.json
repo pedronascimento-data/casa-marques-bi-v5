@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e0a4cf6cf92b46a8b7e6",
+  "displayName": "09 — Inteligência",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'CasaMarques_Premium_V41_09_20261216.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "CasaMarques_Premium_V41_09_20261216.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "f0704dcf340c4a39b360",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "ebaffa3a276141dca34d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "3cba1faa8e6e43098dc0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "a89fbe8368c1459e89f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "ef53352733214bb2b3a2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "b2ca19d5f7064f499925",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "d17a3d6057d2420e8ace",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "8c04f7b6ef194bc98234",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "7845bdc7e6a4455999e8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "617d81c04c2c4eb5aba3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "b52322ae5e7f40979742",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "92cc8d9a24b74cd9b562",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "f4dce3398c3c4485956a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4432360f69849cd9149",
+      "target": "0f2c020116b648f9bfe2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f0704dcf340c4a39b360",
+      "target": "a89fbe8368c1459e89f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f0704dcf340c4a39b360",
+      "target": "ef53352733214bb2b3a2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebaffa3a276141dca34d",
+      "target": "a89fbe8368c1459e89f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebaffa3a276141dca34d",
+      "target": "ef53352733214bb2b3a2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3cba1faa8e6e43098dc0",
+      "target": "a89fbe8368c1459e89f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3cba1faa8e6e43098dc0",
+      "target": "ef53352733214bb2b3a2",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["CaminhoArquivo","FonteExcel","Fato111","Fato322","Fato335","FatoMetas","DimRCA","Feriados","Controle","DimData","ControleV4","InteligenciaRCA","DimAlertaV4","DimPeriodoV5","HistoricoV5","ParametrosV5","AcoesV5","ControleV5"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table Fato111
+ref table DateTableTemplate_6aaf081a-a1cb-428d-ac88-9b283b23aa39
+ref table Fato322
+ref table Fato335
+ref table FatoMetas
+ref table LocalDateTable_736b6e39-6fff-4eba-9d6d-ffe15dc5b63b
+ref table DimRCA
+ref table LocalDateTable_f07f891a-224c-4bb3-a9a7-1c5c69f7b42b
+ref table Feriados
+ref table LocalDateTable_9938fe4d-6f22-4c96-bacc-f1391384786f
+ref table Controle
+ref table LocalDateTable_83ef25c0-2781-4c1d-b0b9-c1d7d8d580be
+ref table DimData
+
+ref table ControleV4
+ref table InteligenciaRCA
+ref table DimAlertaV4
+
+ref table DimPeriodoV5
+ref table HistoricoV5
+ref table ParametrosV5
+ref table AcoesV5
+ref table ControleV5
+
+ref cultureInfo pt-BR
+

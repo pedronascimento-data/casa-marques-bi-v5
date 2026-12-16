@@ -1,0 +1,261 @@
+table AcoesV5
+	lineageTag: dedbedc3-0867-43ca-818f-17711bc89832
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a393a6f-4cd7-4c49-a7c1-fe90759bde5b
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 16448fdf-7622-4403-be6f-5554ee7a87e9
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: ea9a2c05-d67f-4828-bbb4-b74977fcce1e
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 6e2b73db-4277-4475-b8c2-25b304a5e250
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abertura
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b83918d3-3c23-4773-88f3-9849129c2ad2
+		summarizeBy: none
+		sourceColumn: Abertura
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: 5a7b8780-9a11-467f-a2af-30967879f43d
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b8ecee6-ba55-4046-a485-917754b2cea8
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tema
+		dataType: string
+		lineageTag: 56e2faa8-045f-42d0-87c2-28b622568f0b
+		summarizeBy: none
+		sourceColumn: Tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acao
+		dataType: string
+		lineageTag: 474df689-b34e-4acc-a3c4-445acbc9000e
+		summarizeBy: none
+		sourceColumn: Acao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsavel
+		dataType: string
+		lineageTag: edac3d84-f0b5-4432-9f2c-1b1be4e65752
+		summarizeBy: none
+		sourceColumn: Responsavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 915e8903-7cb7-4fd4-bb4d-914a6b415b5a
+		summarizeBy: none
+		sourceColumn: Prazo
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 1f85a705-2e34-473c-b600-ba5cb386fcd1
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conclusao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b58b323e-3d8d-47df-93de-8069cd5283a8
+		summarizeBy: none
+		sourceColumn: Conclusao
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resultado
+		dataType: string
+		lineageTag: e99a17c4-6ca1-4b9c-820a-f70c3e3ca050
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 2516f33a-0d3b-4170-9097-6f2e059b4aff
+		summarizeBy: none
+		sourceColumn: Referencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveOrigem
+		dataType: string
+		isHidden
+		lineageTag: 4ac743ad-35fa-46e5-a260-110e8eb13fdc
+		summarizeBy: none
+		sourceColumn: ChaveOrigem
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCadastro
+		dataType: string
+		lineageTag: 2fe33d0a-17d3-4c41-97be-3ca978a01cc5
+		summarizeBy: none
+		sourceColumn: NomeCadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Registro
+		dataType: int64
+		formatString: 0
+		lineageTag: d6b8d09d-efc9-46b6-a711-39b702c9d036
+		summarizeBy: none
+		sourceColumn: Registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NID
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ff20c249-b562-4d9f-a027-bf3a0ae0cf1c
+		summarizeBy: none
+		sourceColumn: NID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aberta
+		dataType: boolean
+		lineageTag: e756bb38-03a1-4520-94e0-53ec8dae9dda
+		summarizeBy: none
+		sourceColumn: Aberta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vencida
+		dataType: boolean
+		lineageTag: 6e79aad7-17eb-4281-9540-d45959f25c15
+		summarizeBy: none
+		sourceColumn: Vencida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situacao
+		dataType: string
+		lineageTag: 78e28a7c-0c32-4e64-88d3-87e937f53905
+		summarizeBy: none
+		sourceColumn: Situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Representante
+		dataType: string
+		lineageTag: dce415e9-e237-45f0-931c-3a341ca416eb
+		summarizeBy: none
+		sourceColumn: Representante
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 51a25756-9e16-41a5-a9c1-5bf6bff4039c
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AcoesV5 = m
+		mode: import
+		source =
+				let
+				    Colunas = {"ID", "Competencia", "RCA", "Nome", "Abertura", "Origem", "Prioridade", "Tema", "Acao", "Responsavel", "Prazo", "Status", "Conclusao", "Resultado", "Referencia", "ChaveOrigem"},
+				    Entrada = try FonteExcel{[Item="tAcoesV5",Kind="Table"]}[Data] otherwise #table(Colunas, {}),
+				    Selecionar = Table.SelectColumns(Entrada, Colunas, MissingField.UseNull),
+				    Limpar = Table.TransformColumns(Selecionar,List.Transform(Colunas, each {_, (v) => if v = null then null else if Value.Is(v,type text) and Text.Trim(v) = "" then null else v})),
+				    Linhas = Table.SelectRows(Limpar, each List.NonNullCount(Record.FieldValues(_)) > 0),
+				    Numeros = Table.TransformColumns(Linhas, {{"ID",each try Int64.From(_) otherwise null,Int64.Type},{"RCA",each try Int64.From(_) otherwise null,Int64.Type},{"Prioridade",each try Int64.From(_) otherwise null,Int64.Type}}),
+				    Datas = Table.TransformColumns(Numeros, List.Transform({"Competencia","Abertura","Prazo","Conclusao","Referencia"}, each {_,(v)=>try Date.From(v,"pt-BR") otherwise null,type nullable date})),
+				    Texto = Table.TransformColumns(Datas, List.Transform({"Nome","Origem","Tema","Acao","Responsavel","Status","Resultado","ChaveOrigem"}, each {_,(v)=>if v=null then null else Text.Trim(Text.From(v)),type nullable text})),
+				    Status = Table.TransformColumns(Texto,{{"Status", each if _ = null then null else Text.Upper(_),type nullable text}}),
+				    Mes = Table.TransformColumns(Status,{{"Competencia",each if _ = null then null else Date.StartOfMonth(_),type nullable date}}),
+				    Index = Table.AddIndexColumn(Mes,"Registro",1,1,Int64.Type),
+				    Contagem = Table.Group(Index,{"ID"},{{"NID",each Table.RowCount(_),Int64.Type}}),
+				    J = Table.ExpandTableColumn(Table.NestedJoin(Index,{"ID"},Contagem,{"ID"},"i",JoinKind.LeftOuter),"i",{"NID"}),
+				    RCAcad = Table.SelectColumns(DimRCA,{"RCA","Nome"}),
+				    Cad = Table.ExpandTableColumn(Table.NestedJoin(J,{"RCA"},RCAcad,{"RCA"},"cad",JoinKind.LeftOuter),"cad",{"Nome"},{"NomeCadastro"}),
+				    Hoje = Date.From(DateTime.LocalNow()),
+				    Aberta = Table.AddColumn(Cad,"Aberta",each List.Contains({"PENDENTE","EM ANDAMENTO"},[Status]), type logical),
+				    Vencida = Table.AddColumn(Aberta,"Vencida",each [Aberta] and [Prazo] <> null and [Prazo] < Hoje, type logical),
+				    Gestao = Table.AddColumn(Vencida,"Situacao",each
+				        if [ID] = null or [ID] <= 0 or [NID] <> 1 then "REVISAR ID"
+				        else if not List.Contains({"PENDENTE","EM ANDAMENTO","CONCLUÍDA","CANCELADA"},[Status]) then "REVISAR STATUS"
+				        else if [Competencia] = null or [Abertura] = null or [Acao] = null or [Tema] = null or [RCA] = null or [RCA] < 0 then "CADASTRO INCOMPLETO"
+				        else if [Abertura] > Hoje then "REVISAR ABERTURA"
+				        else if [RCA] > 0 and [NomeCadastro] = null then "REVISAR RCA"
+				        else if [Status] = "CANCELADA" then if [Resultado] = null then "INFORMAR MOTIVO" else "CANCELADA"
+				        else if [Responsavel] = null or [Prazo] = null then "SEM RESPONSÁVEL/PRAZO"
+				        else if [Prazo] < [Abertura] then "REVISAR PRAZO"
+				        else if [Status] = "CONCLUÍDA" then if [Conclusao] = null or [Conclusao] < [Abertura] or [Conclusao] > Hoje or [Resultado] = null then "REVISAR CONCLUSÃO" else "CONCLUÍDA"
+				        else if [Conclusao] <> null then "REVISAR CONCLUSÃO"
+				        else if [Vencida] then "VENCIDA"
+				        else if [Prazo] = Hoje then "VENCE HOJE"
+				        else [Status],type text),
+				    RCAExib = Table.AddColumn(Gestao,"Representante",each if [RCA] = null then "Sem RCA" else if [RCA] = 0 then "GERAL" else Text.From([RCA]) & (if [Nome]<>null then " | " & [Nome] else if [NomeCadastro]<>null then " | " & [NomeCadastro] else ""),type text),
+				    AnoMes = Table.AddColumn(RCAExib,"AnoMes",each if [Competencia] = null then "Sem competência" else Date.ToText([Competencia],"yyyy-MM"),type text)
+				in
+				    AnoMes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

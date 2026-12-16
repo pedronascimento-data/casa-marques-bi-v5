@@ -1,0 +1,882 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dimrca.rca_ranking": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimRCA",
+			          "ConceptualProperty": "RCA ranking"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RCA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimrca.rca": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimRCA",
+			          "ConceptualProperty": "RCA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Código": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimrca.nome": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimRCA",
+			          "ConceptualProperty": "Nome"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RCA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdata.data_visual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimData",
+			          "ConceptualProperty": "Data visual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Data": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdata.semana_visual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimData",
+			          "ConceptualProperty": "Semana visual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Semana": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dimdata.anomes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DimData",
+			          "ConceptualProperty": "AnoMes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mês": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.meta_mensal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Meta mensal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.faturamento_líquido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Faturamento líquido"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Líquido": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.carteira": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Carteira"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Carteira": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atingimento_financeiro": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atingimento financeiro"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.saldo_para_meta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Saldo para meta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Saldo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.devoluções": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Devoluções"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Devoluções": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Devolução": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atingimento_cobertura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atingimento cobertura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Cob.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atingimento_mix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atingimento mix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Mix": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.ranking_faturamento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Ranking faturamento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank fat.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.ranking_atingimento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Ranking atingimento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.meta_diária_fixa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Meta diária fixa"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Meta fixa": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.pedidos_lançados_no_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Pedidos lançados no dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lançado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atendido_válido_no_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atendido válido no dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Atendido F/L": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.diferença_pedido_e_atendido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Diferença pedido e atendido"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Diferença": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atingimento_diário_fixo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atingimento diário fixo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Meta fixa": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.pedidos_válidos_no_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Pedidos válidos no dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pedidos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.clientes_distintos_no_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Clientes distintos no dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Clientes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.meta_diária_fixa_cobertura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Meta diária fixa cobertura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Meta cob.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.meta_necessária_cobertura_início_do_dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Meta necessária cobertura início do dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cob. necessária": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.evolução_diária_líquida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Evolução diária líquida"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Líquido do dia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.meta_semanal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Meta semanal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.faturamento_líquido_semanal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Faturamento líquido semanal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Líquido": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atingimento_semanal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atingimento semanal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.atendido_válido_no_período": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Atendido válido no período"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Atendido F/L": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.clientes_distintos_no_período": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Clientes distintos no período"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Clientes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.evolução_semanal_cobertura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Evolução semanal cobertura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ Cob.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.evolução_semanal_mix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Evolução semanal mix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ Mix": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.líquido_mensal_disponível": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Líquido mensal disponível"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Líquido": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.cobertura_realizada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Cobertura realizada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cob.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.mix_realizado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Mix realizado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mix": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Data": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.rotina": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Rotina"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rotina": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.importadoem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "ImportadoEm"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Importado em": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.registros": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Registros"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Registros": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controle.arquivo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Controle",
+			          "ConceptualProperty": "Arquivo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Arquivo de origem": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,408 @@
+table ControleV5
+	lineageTag: 36d4d7a0-cdb7-41d0-a9b3-a1af3c391b7c
+
+	measure 'V5 Meses selecionados' = COUNTROWS(VALUES(DimPeriodoV5[Competencia]))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 071aa075-efb5-4761-87b1-87881c948707
+
+	measure 'V5 Meses com posição' = COUNTROWS(FILTER(VALUES(DimPeriodoV5[Competencia]), CALCULATE(COUNTROWS(HistoricoV5)) > 0 && CALCULATE(COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Liquido])))) = 0)) + 0
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 2f24b07f-0a81-45b5-b4da-3b85f6435ea3
+
+	measure 'V5 Meses fechados' = CALCULATE([V5 Meses com posição], KEEPFILTERS(DimPeriodoV5[SituacaoMes] = "FECHADO"))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 11ad184b-b967-4c5c-887f-0602a5be5ccf
+
+	measure 'V5 Cobertura histórico' = FORMAT([V5 Meses com posição],"0") & " / " & FORMAT([V5 Meses selecionados],"0")
+		displayFolder: V5 | Histórico
+		lineageTag: a164f4c7-53b8-479b-af6f-36f66d32def4
+
+	measure 'V5 Duplicidades histórico' = COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1)) + 0
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: acf633ed-b68c-4374-8dfd-94faea348ab2
+
+	measure 'V5 Líquido histórico' = IF(COUNTROWS(HistoricoV5) > 0 && COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Liquido]))) = 0, SUM(HistoricoV5[Liquido]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Histórico
+		lineageTag: 78bfc263-ac3b-41a1-891c-d2fe0d39f1d5
+
+	measure 'V5 Bruto histórico' = IF(COUNTROWS(HistoricoV5) > 0 && COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Bruto]))) = 0, SUM(HistoricoV5[Bruto]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Histórico
+		lineageTag: 185bd87b-1024-4483-82ff-b8e401aacf68
+
+	measure 'V5 Devolução histórica' = IF(COUNTROWS(HistoricoV5) > 0 && COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Devolucoes]))) = 0, SUM(HistoricoV5[Devolucoes]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Histórico
+		lineageTag: 09412b16-8d7c-4555-86b5-159df4079086
+
+	measure 'V5 % devolução histórica' = DIVIDE([V5 Devolução histórica], [V5 Bruto histórico])
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: 73734400-8b30-4bde-9766-cbdf62d2aeae
+
+	measure 'V5 Cobertura histórica' = IF(HASONEVALUE(DimPeriodoV5[Competencia]) && COUNTROWS(HistoricoV5) > 0 && COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Cobertura]))) = 0, SUM(HistoricoV5[Cobertura]))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 47d48d3d-5c4c-4153-9b6c-d27caa06b29e
+
+	measure 'V5 Mix histórico' = IF(HASONEVALUE(DimPeriodoV5[Competencia]) && COUNTROWS(HistoricoV5) > 0 && COUNTROWS(FILTER(HistoricoV5, HistoricoV5[Registros] <> 1 || ISBLANK(HistoricoV5[Mix]))) = 0, SUM(HistoricoV5[Mix]))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 65898934-4ce8-4194-b988-dfe1dad99bec
+
+	measure 'V5 Meta histórica' =
+			VAR Positivas = CALCULATETABLE(FatoMetas, TREATAS(VALUES(DimPeriodoV5[Competencia]), FatoMetas[Competencia]), FatoMetas[MetaFat] > 0)
+			VAR Chaves = SUMMARIZE(Positivas, FatoMetas[Competencia], FatoMetas[RCA])
+			RETURN IF(COUNTROWS(Positivas) = COUNTROWS(Chaves) && COUNTROWS(Positivas) > 0, SUMX(Positivas, FatoMetas[MetaFat]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Histórico
+		lineageTag: c76518f4-a167-4bad-a2e6-65885cefff20
+
+	measure 'V5 Meses com meta' = COUNTROWS(FILTER(VALUES(DimPeriodoV5[Competencia]), CALCULATE([V5 Meta histórica]) > 0))+0
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 1028b954-474c-4833-99c9-7698597df93c
+
+	measure 'V5 Meta cob histórica' = IF(HASONEVALUE(DimPeriodoV5[Competencia]), CALCULATE(SUM(FatoMetas[MetaCob]), TREATAS(VALUES(DimPeriodoV5[Competencia]), FatoMetas[Competencia]), FatoMetas[MetaCob] > 0))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: d62b2c87-3b6b-477e-ad07-8ec95c71546d
+
+	measure 'V5 Meta mix histórica' = IF(HASONEVALUE(DimPeriodoV5[Competencia]), CALCULATE(SUM(FatoMetas[MetaMix]), TREATAS(VALUES(DimPeriodoV5[Competencia]), FatoMetas[Competencia]), FatoMetas[MetaMix] > 0))
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 3b05e230-d68b-47e1-b699-208d3f342d12
+
+	measure 'V5 % histórico' = IF([V5 Meses com posição] = [V5 Meses selecionados] && [V5 Meses com meta] = [V5 Meses selecionados] && NOT ISBLANK([V5 Líquido histórico]), DIVIDE([V5 Líquido histórico], [V5 Meta histórica]))
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: fc4b21f6-806a-4a24-91c0-57edcc0b13bd
+
+	measure 'V5 Líquido fechado' = CALCULATE([V5 Líquido histórico], KEEPFILTERS(DimPeriodoV5[SituacaoMes] = "FECHADO"))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Histórico
+		lineageTag: 9fe3d00b-9542-4631-a5e3-57554c849a38
+
+	measure 'V5 Última posição' = MAX(DimPeriodoV5[Posicao])
+		formatString: dd/MM/yyyy
+		displayFolder: V5 | Histórico
+		lineageTag: 89d4f0a3-7b62-47b7-88b4-b958325d91d6
+
+	measure 'V5 Meses meta atingida' = COUNTROWS(FILTER(VALUES(DimPeriodoV5[Competencia]), CALCULATE([V5 Meses fechados]) = 1 && NOT ISBLANK(CALCULATE([V5 % histórico])) && CALCULATE([V5 % histórico]) >= 1)) + 0
+		formatString: 0
+		displayFolder: V5 | Histórico
+		lineageTag: 743ac753-05f2-4556-ac8e-9ae87322ed02
+
+	measure 'V5 Crescimento mensal' =
+			VAR ini = MIN(DimPeriodoV5[Competencia])
+			VAR fim = MAX(DimPeriodoV5[Competencia])
+			VAR N = [V5 Meses selecionados]
+			VAR Atual = [V5 Líquido histórico]
+			VAR Completo = N = 1 && [V5 Meses fechados] = 1 && NOT ISBLANK(ini) && fim = EDATE(ini, 0)
+			VAR pIni = IF(Completo, EDATE(ini, -1))
+			VAR pFim = IF(Completo, EDATE(fim, -1))
+			VAR NAnt = IF(Completo, CALCULATE([V5 Meses fechados], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			VAR Ant = IF(Completo, CALCULATE([V5 Líquido histórico], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			RETURN IF(Completo && NAnt = 1 && NOT ISBLANK(Atual) && Ant > 0, DIVIDE(Atual-Ant,Ant))
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: 0704277b-a328-4e1b-a5c3-e51882701d99
+
+	measure 'V5 Mesmo mês ano anterior' =
+			VAR ini = MIN(DimPeriodoV5[Competencia])
+			VAR fim = MAX(DimPeriodoV5[Competencia])
+			VAR N = [V5 Meses selecionados]
+			VAR Atual = [V5 Líquido histórico]
+			VAR Completo = N = 1 && [V5 Meses fechados] = 1 && NOT ISBLANK(ini) && fim = EDATE(ini, 0)
+			VAR pIni = IF(Completo, EDATE(ini, -12))
+			VAR pFim = IF(Completo, EDATE(fim, -12))
+			VAR NAnt = IF(Completo, CALCULATE([V5 Meses fechados], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			VAR Ant = IF(Completo, CALCULATE([V5 Líquido histórico], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			RETURN IF(Completo && NAnt = 1 && NOT ISBLANK(Atual) && Ant > 0, DIVIDE(Atual-Ant,Ant))
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: 81424375-ee7d-46db-a6be-870b6b355177
+
+	measure 'V5 Crescimento trimestral' =
+			VAR ini = MIN(DimPeriodoV5[Competencia])
+			VAR fim = MAX(DimPeriodoV5[Competencia])
+			VAR N = [V5 Meses selecionados]
+			VAR Atual = [V5 Líquido histórico]
+			VAR Completo = N = 3 && [V5 Meses fechados] = 3 && NOT ISBLANK(ini) && fim = EDATE(ini, 2) && MOD(MONTH(ini)-1,3)=0
+			VAR pIni = IF(Completo, EDATE(ini, -3))
+			VAR pFim = IF(Completo, EDATE(fim, -3))
+			VAR NAnt = IF(Completo, CALCULATE([V5 Meses fechados], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			VAR Ant = IF(Completo, CALCULATE([V5 Líquido histórico], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			RETURN IF(Completo && NAnt = 3 && NOT ISBLANK(Atual) && Ant > 0, DIVIDE(Atual-Ant,Ant))
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: 9db690f2-49b4-441a-b2a8-5a0ee85386ce
+
+	measure 'V5 Crescimento anual' =
+			VAR ini = MIN(DimPeriodoV5[Competencia])
+			VAR fim = MAX(DimPeriodoV5[Competencia])
+			VAR N = [V5 Meses selecionados]
+			VAR Atual = [V5 Líquido histórico]
+			VAR Completo = N = 12 && [V5 Meses fechados] = 12 && NOT ISBLANK(ini) && fim = EDATE(ini, 11) && MONTH(ini)=1
+			VAR pIni = IF(Completo, EDATE(ini, -12))
+			VAR pFim = IF(Completo, EDATE(fim, -12))
+			VAR NAnt = IF(Completo, CALCULATE([V5 Meses fechados], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			VAR Ant = IF(Completo, CALCULATE([V5 Líquido histórico], FILTER(ALL(DimPeriodoV5), DimPeriodoV5[Competencia] >= pIni && DimPeriodoV5[Competencia] <= pFim)))
+			RETURN IF(Completo && NAnt = 12 && NOT ISBLANK(Atual) && Ant > 0, DIVIDE(Atual-Ant,Ant))
+		formatString: 0.0%
+		displayFolder: V5 | Histórico
+		lineageTag: 692ff5a5-1615-46ef-8e29-7b752e090df9
+
+	measure 'V5 Parâmetros score válidos' = COUNTROWS(ParametrosV5) = 1 && SELECTEDVALUE(ParametrosV5[PesoFat]) > 0 && SELECTEDVALUE(ParametrosV5[PesoFat]) <= 1 && SELECTEDVALUE(ParametrosV5[PesoCob]) > 0 && SELECTEDVALUE(ParametrosV5[PesoCob]) <= 1 && SELECTEDVALUE(ParametrosV5[PesoMix]) > 0 && SELECTEDVALUE(ParametrosV5[PesoMix]) <= 1 && SELECTEDVALUE(ParametrosV5[PesoDev]) > 0 && SELECTEDVALUE(ParametrosV5[PesoDev]) <= 1 && SELECTEDVALUE(ParametrosV5[PesoAtend]) > 0 && SELECTEDVALUE(ParametrosV5[PesoAtend]) <= 1 && SELECTEDVALUE(ParametrosV5[LimiteDev]) > 0 && SELECTEDVALUE(ParametrosV5[LimiteDev]) <= 1 && SELECTEDVALUE(ParametrosV5[MinAtend]) > 0 && SELECTEDVALUE(ParametrosV5[MinAtend]) <= 1 && ABS(SELECTEDVALUE(ParametrosV5[PesoFat])+SELECTEDVALUE(ParametrosV5[PesoCob])+SELECTEDVALUE(ParametrosV5[PesoMix])+SELECTEDVALUE(ParametrosV5[PesoDev])+SELECTEDVALUE(ParametrosV5[PesoAtend])-1) < 0.000001
+		displayFolder: V5 | Scorecard
+		lineageTag: 1e63b063-2719-4778-8313-91aad1e1829f
+
+	measure 'V5 Status parâmetros score' = IF([V5 Parâmetros score válidos],"OK","REVISAR PARAM V5")
+		displayFolder: V5 | Scorecard
+		lineageTag: 0ce8dcac-755d-4734-970f-e1f854ebab7a
+
+	measure 'V5 Pontos fat' =
+			VAR v = SELECTEDVALUE(InteligenciaRCA[Ritmo])
+			RETURN IF([V5 Fotografia válida auxiliar] && HASONEVALUE(InteligenciaRCA[RCA]) && NOT ISBLANK(v), MAX(0, MIN(1,v))*100)
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 8a7e5b9e-61be-49b0-88d8-f407ab48cae2
+
+	measure 'V5 Pontos cob' =
+			VAR v = SELECTEDVALUE(InteligenciaRCA[RitmoCobertura])
+			RETURN IF([V5 Fotografia válida auxiliar] && HASONEVALUE(InteligenciaRCA[RCA]) && NOT ISBLANK(v), MAX(0, MIN(1,v))*100)
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: ab0a7767-c554-4198-a14a-6e68842bec97
+
+	measure 'V5 Pontos mix' =
+			VAR v = SELECTEDVALUE(InteligenciaRCA[RitmoMix])
+			RETURN IF([V5 Fotografia válida auxiliar] && HASONEVALUE(InteligenciaRCA[RCA]) && NOT ISBLANK(v), MAX(0, MIN(1,v))*100)
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 08d60371-985a-4c9e-a283-cc50ba498bf5
+
+	measure 'V5 Fotografia válida auxiliar' = [V4 Fotografia válida] && [V4 Status] = "OK"
+		displayFolder: V5 | Scorecard
+		lineageTag: ddbb0648-a661-41cc-930a-2e295d10c424
+
+	measure 'V5 Pontos devolução' =
+			VAR v = SELECTEDVALUE(InteligenciaRCA[PctDevolucoes])
+			VAR lim = SELECTEDVALUE(ParametrosV5[LimiteDev])
+			RETURN IF([V5 Fotografia válida auxiliar] && [V5 Parâmetros score válidos] && HASONEVALUE(InteligenciaRCA[RCA]) && NOT ISBLANK(v) && v >= 0, IF(v <= lim,100,DIVIDE(lim,v)*100))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 73400306-2948-4851-830b-4f249472f7ee
+
+	measure 'V5 Pontos atendimento' =
+			VAR v = SELECTEDVALUE(InteligenciaRCA[PctAtendimento])
+			VAR lim = SELECTEDVALUE(ParametrosV5[MinAtend])
+			RETURN IF([V5 Fotografia válida auxiliar] && [V5 Parâmetros score válidos] && HASONEVALUE(InteligenciaRCA[RCA]) && NOT ISBLANK(v) && v >= 0, MIN(1,DIVIDE(v,lim))*100)
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 734224d3-2a49-4abf-a417-d82d0a80b0f7
+
+	measure 'V5 Status score' =
+			SWITCH(TRUE(),
+			NOT HASONEVALUE(InteligenciaRCA[RCA]), BLANK(),
+			NOT [V5 Fotografia válida auxiliar], "DADOS V4 PENDENTES",
+			NOT [V5 Parâmetros score válidos], "PARÂMETROS INVÁLIDOS",
+			SELECTEDVALUE(InteligenciaRCA[Classe]) IN {"SEM META","SEM 111","META DUPLICADA","SEM RITMO","PARÂMETROS INVÁLIDOS"}, SELECTEDVALUE(InteligenciaRCA[Classe]),
+			ISBLANK([V5 Pontos fat]), "SEM RITMO FINANCEIRO",
+			ISBLANK([V5 Pontos cob]), "SEM BASE/META COBERTURA",
+			ISBLANK([V5 Pontos mix]), "SEM BASE/META MIX",
+			ISBLANK([V5 Pontos devolução]), "SEM BASE DEVOLUÇÕES",
+			ISBLANK([V5 Pontos atendimento]), "SEM BASE ATENDIMENTO",
+			"APTO")
+		displayFolder: V5 | Scorecard
+		lineageTag: 50df9fae-ae60-4288-b63a-c8b0851461f3
+
+	measure 'V5 Score RCA' = IF([V5 Status score] = "APTO", [V5 Pontos fat]*SELECTEDVALUE(ParametrosV5[PesoFat]) + [V5 Pontos cob]*SELECTEDVALUE(ParametrosV5[PesoCob]) + [V5 Pontos mix]*SELECTEDVALUE(ParametrosV5[PesoMix]) + [V5 Pontos devolução]*SELECTEDVALUE(ParametrosV5[PesoDev]) + [V5 Pontos atendimento]*SELECTEDVALUE(ParametrosV5[PesoAtend]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: d17a2010-3529-4a78-8f79-a43dffc8a8f7
+
+	measure 'V5 RCAs com score' = COUNTROWS(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA])))) + 0
+		formatString: 0
+		displayFolder: V5 | Scorecard
+		lineageTag: 110a7dc5-251f-4429-b96e-e19b3b27db3b
+
+	measure 'V5 RCAs sem score' = COUNTROWS(VALUES(InteligenciaRCA[RCA])) - [V5 RCAs com score]
+		formatString: 0
+		displayFolder: V5 | Scorecard
+		lineageTag: 19a89705-60da-4d52-ac41-4f3bb843e153
+
+	measure 'V5 Score médio' = AVERAGEX(VALUES(InteligenciaRCA[RCA]), CALCULATE([V5 Score RCA]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 7c2e48ed-ecd7-4306-9e5e-1300e7f2c950
+
+	measure 'V5 Média pontos fat' = AVERAGEX(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA]))), CALCULATE([V5 Pontos fat]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: b4f82030-db03-40a2-9bb1-0ef8718c3522
+
+	measure 'V5 Média pontos cob' = AVERAGEX(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA]))), CALCULATE([V5 Pontos cob]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: 3754a6f8-da0d-4fed-8908-98a35bca087e
+
+	measure 'V5 Média pontos mix' = AVERAGEX(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA]))), CALCULATE([V5 Pontos mix]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: cbd1c90e-3cf5-4cf4-9b7f-967c390959ce
+
+	measure 'V5 Média pontos devolução' = AVERAGEX(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA]))), CALCULATE([V5 Pontos devolução]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: f4fc850b-2260-402d-aada-43951489cddd
+
+	measure 'V5 Média pontos atendimento' = AVERAGEX(FILTER(VALUES(InteligenciaRCA[RCA]), NOT ISBLANK(CALCULATE([V5 Score RCA]))), CALCULATE([V5 Pontos atendimento]))
+		formatString: 0.0
+		displayFolder: V5 | Scorecard
+		lineageTag: f39b2d67-510c-4ae8-9122-1f928808ced2
+
+	measure 'V5 Ranking score' =
+			VAR v = [V5 Score RCA]
+			VAR candidatos = CALCULATETABLE(VALUES(InteligenciaRCA[RCA]), REMOVEFILTERS(InteligenciaRCA), REMOVEFILTERS(DimRCA))
+			VAR pontos = ADDCOLUMNS(candidatos, "__Nota", VAR r = InteligenciaRCA[RCA] RETURN CALCULATE([V5 Score RCA], REMOVEFILTERS(InteligenciaRCA), REMOVEFILTERS(DimRCA), InteligenciaRCA[RCA] = r))
+			RETURN IF(NOT ISBLANK(v), RANKX(FILTER(pontos, NOT ISBLANK([__Nota])), ROUND([__Nota],4), ROUND(v,4), DESC, DENSE))
+		formatString: 0
+		displayFolder: V5 | Scorecard
+		lineageTag: 53967451-fa97-4e70-b699-6c56a09fb0bc
+
+	measure 'V5 Score >= 90' = COUNTROWS(FILTER(VALUES(InteligenciaRCA[RCA]), CALCULATE([V5 Score RCA]) >= 90 && NOT ISBLANK(CALCULATE([V5 Score RCA])))) + 0
+		formatString: 0
+		displayFolder: V5 | Scorecard
+		lineageTag: 0fa6fc63-ea6c-4049-9bfd-90b39113cca7
+
+	measure 'V5 Pesos score' = IF([V5 Parâmetros score válidos], "Fat " & FORMAT(SELECTEDVALUE(ParametrosV5[PesoFat]),"0%") & "   |   Cob " & FORMAT(SELECTEDVALUE(ParametrosV5[PesoCob]),"0%") & "   |   Mix " & FORMAT(SELECTEDVALUE(ParametrosV5[PesoMix]),"0%") & "   |   Dev " & FORMAT(SELECTEDVALUE(ParametrosV5[PesoDev]),"0%") & "   |   Atend " & FORMAT(SELECTEDVALUE(ParametrosV5[PesoAtend]),"0%"), "Ajuste PARAM V5")
+		displayFolder: V5 | Scorecard
+		lineageTag: 0189eff9-8014-4649-8308-6cb34f7dd720
+
+	measure 'V5 Cor score' = SWITCH(TRUE(), ISBLANK([V5 Score RCA]), "#8C9AAC", [V5 Score RCA] >= 90, "#22744E", [V5 Score RCA] >= 75, "#BD893D", "#B5192B")
+		displayFolder: V5 | Scorecard
+		lineageTag: cb4bd9e5-ea34-40e6-8a4b-34b70548314f
+
+	measure 'V5 Plano instalado' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()),"OK","INSTALAR MÓDULO V5")
+		displayFolder: V5 | Plano de ação
+		lineageTag: a008600c-ef94-4cc9-ba5c-a90710f2747c
+
+	measure 'V5 Data avaliação ações' = SELECTEDVALUE(ControleV5[DataAtualizacao])
+		formatString: dd/MM/yyyy
+		displayFolder: V5 | Plano de ação
+		lineageTag: a24c5398-0b08-49c8-b04f-78e4156e7f67
+
+	measure 'V5 Ações total' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()), COUNTROWS(AcoesV5)+0)
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: 1ad6836c-5533-45b0-9a16-5ec359135d0d
+
+	measure 'V5 Ações abertas' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()), COUNTROWS(FILTER(AcoesV5, AcoesV5[Aberta]))+0)
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: 6f19be23-5937-4c30-b21b-ab96d301ae13
+
+	measure 'V5 Ações vencidas' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()), COUNTROWS(FILTER(AcoesV5, AcoesV5[Vencida]))+0)
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: 4a3c55ba-a666-455f-841a-d4dadb771402
+
+	measure 'V5 Ações concluídas' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()), COUNTROWS(FILTER(AcoesV5, AcoesV5[Situacao]="CONCLUÍDA"))+0)
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: d5ad21df-4006-4f33-a62d-f5eac5d3a40b
+
+	measure 'V5 Ações revisar' = IF(SELECTEDVALUE(ControleV5[PlanoInstalado],FALSE()), COUNTROWS(FILTER(AcoesV5, NOT(AcoesV5[Situacao] IN {"PENDENTE","EM ANDAMENTO","VENCIDA","VENCE HOJE","CONCLUÍDA","CANCELADA"})))+0)
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: 386e1114-0359-46ce-b16f-93b5275c6fa0
+
+	measure 'V5 % conclusão ações' = DIVIDE([V5 Ações concluídas],[V5 Ações concluídas]+[V5 Ações abertas])
+		formatString: 0.0%
+		displayFolder: V5 | Plano de ação
+		lineageTag: 97031f74-928b-49cd-b5c4-1a25bef9df80
+
+	measure 'V5 Ações abertas referência' = VAR d = [V4 Referência] VAR mes = IF(NOT ISBLANK(d), DATE(YEAR(d),MONTH(d),1)) RETURN IF(NOT ISBLANK(mes), CALCULATE([V5 Ações abertas], AcoesV5[Competencia] = mes))
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: a6e3f98f-26f9-4ccf-ba94-fd0985ee9a88
+
+	measure 'V5 Ações vencidas referência' = VAR d = [V4 Referência] VAR mes = IF(NOT ISBLANK(d), DATE(YEAR(d),MONTH(d),1)) RETURN IF(NOT ISBLANK(mes), CALCULATE([V5 Ações vencidas], AcoesV5[Competencia] = mes))
+		formatString: 0
+		displayFolder: V5 | Plano de ação
+		lineageTag: 005457ad-4817-4242-ba90-7619e9428b57
+
+	measure 'V5 Atingimento empresa' = DIVIDE([V4 Líquido empresa],[V4 Meta empresa])
+		formatString: 0.0%
+		displayFolder: V5 | Diretoria
+		lineageTag: a293b1a2-7436-42d1-b8e8-e88b36960dba
+
+	measure 'V5 Com carteira empresa' = IF([V4 Fotografia válida], [V4 Líquido empresa]+SELECTEDVALUE(ControleV4[CarteiraGeral]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Diretoria
+		lineageTag: cd8d75fa-708c-4262-88cd-e82d2f5a2bde
+
+	measure 'V5 Gap empresa' = IF(NOT ISBLANK([V4 Líquido empresa]) && NOT ISBLANK([V4 Meta empresa]), MAX(0,[V4 Meta empresa]-[V4 Líquido empresa]))
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		displayFolder: V5 | Diretoria
+		lineageTag: b4fe9eee-51ea-4a87-a772-fc248e68fb1c
+
+	measure 'V5 Atingimento projeção' = DIVIDE([V4 Base empresa],[V4 Meta empresa])
+		formatString: 0.0%
+		displayFolder: V5 | Diretoria
+		lineageTag: e2a4d11f-f38e-4c06-96c4-e507f2b47b30
+
+	measure 'V5 Score cobertura' = FORMAT([V5 RCAs com score],"0") & " / " & FORMAT([V4 RCAs],"0")
+		displayFolder: V5 | Diretoria
+		lineageTag: e82ecc9e-1a87-4751-a470-b32c998f3e40
+
+	measure 'V5 Situação diretoria' = IF([V4 Status] <> "OK", "REVISAR DADOS V4", IF(NOT [V5 Parâmetros score válidos] || [V5 Plano instalado] <> "OK", "CONCLUIR INSTALAÇÃO V5", "ATUALIZADO"))
+		displayFolder: V5 | Diretoria
+		lineageTag: b40ca4a5-f16f-4f5e-9b7f-a687bee18f8d
+
+	column PlanoInstalado
+		dataType: boolean
+		lineageTag: 6eb8702f-5a29-44d9-ad41-b2b7ff3b9c5b
+		summarizeBy: none
+		sourceColumn: PlanoInstalado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParametrosInstalados
+		dataType: boolean
+		lineageTag: 3c8aeafc-1bac-422f-acba-362aea1e73ca
+		summarizeBy: none
+		sourceColumn: ParametrosInstalados
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataAtualizacao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: d76276a6-fc61-4c0c-a08f-54348fca1bfe
+		summarizeBy: none
+		sourceColumn: DataAtualizacao
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ControleV5 = m
+		mode: import
+		source =
+				let
+				    Plano = List.Contains(Table.Column(FonteExcel,"Item"),"tAcoesV5"),
+				    Param = List.Contains(Table.Column(FonteExcel,"Item"),"tParametrosV5"),
+				    T = #table(type table [PlanoInstalado=logical,ParametrosInstalados=logical,DataAtualizacao=date],{{Plano,Param,Date.From(DateTime.LocalNow())}})
+				in
+				    T
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

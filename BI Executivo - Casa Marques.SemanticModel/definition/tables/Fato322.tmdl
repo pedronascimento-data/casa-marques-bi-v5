@@ -1,0 +1,63 @@
+table Fato322
+	lineageTag: ee617b99-120c-45bb-94fc-4666d1776132
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99d2589f-377f-40a8-85a1-daa7609e2655
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: 10a6c856-d664-4111-be18-129c61eb0d47
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: e982fda1-caf2-4916-94b8-841599d2998f
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carteira
+		dataType: double
+		lineageTag: e2cf2d05-3fdc-4704-857e-fbe0e6fcc226
+		summarizeBy: sum
+		sourceColumn: Carteira
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fato322 = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="t_322", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Data", "RCA", "Nome", "Carteira"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each [Data] <> null and [Data] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Data", type date},
+				        {"RCA", Int64.Type},
+				        {"Nome", type text},
+				        {"Carteira", type number}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

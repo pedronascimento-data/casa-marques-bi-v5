@@ -1,0 +1,90 @@
+table FatoMetas
+	lineageTag: 1f550f23-f009-4df3-a701-25e7f2172eee
+
+	column Competencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 982ea6fa-9301-4261-bc45-ccb05fed8486
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		variation Variation
+			isDefault
+			relationship: c0420a9b-6021-44be-aea5-39e15ba32c87
+			defaultHierarchy: LocalDateTable_736b6e39-6fff-4eba-9d6d-ffe15dc5b63b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: 9438dd61-6cc8-49df-9655-c924a62c253a
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 3f19f16a-8d43-44ac-964a-afbc78d4f8cf
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaFat
+		dataType: double
+		lineageTag: d622b9fd-e024-490a-bf9f-13af66e0fb84
+		summarizeBy: sum
+		sourceColumn: MetaFat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MetaCob
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ad68372-dc4e-40ed-a45a-f83bfdc31b20
+		summarizeBy: sum
+		sourceColumn: MetaCob
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaMix
+		dataType: int64
+		formatString: 0
+		lineageTag: abe3a525-c8d5-4c8d-adec-3954f4e122fa
+		summarizeBy: sum
+		sourceColumn: MetaMix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoMetas = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="tMetas", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Competencia", "RCA", "Nome",
+				        "MetaFat", "MetaCob", "MetaMix"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each
+				        [Competencia] <> null and [Competencia] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Competencia", type date},
+				        {"RCA", Int64.Type},
+				        {"Nome", type text},
+				        {"MetaFat", type number},
+				        {"MetaCob", Int64.Type},
+				        {"MetaMix", Int64.Type}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

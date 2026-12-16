@@ -1,0 +1,13 @@
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Meta mensal", [Meta mensal],
+        "Faturamento", [Faturamento líquido],
+        "Carteira", [Carteira],
+        "Atendido", [Atendido válido no dia],
+        "Clientes", [Clientes distintos no dia],
+        "Projeção", [Projeção de fechamento],
+        "Sem meta", [Faturamento sem meta]
+    ),
+    DimData[Data] = DATE(2026,12,15)
+)

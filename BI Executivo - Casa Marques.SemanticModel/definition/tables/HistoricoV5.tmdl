@@ -1,0 +1,98 @@
+table HistoricoV5
+	lineageTag: 43da1453-7d0a-44f7-a1da-d47469a44bbb
+
+	column Competencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: aab3fe56-994a-43be-833e-9fa360c1884e
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: bac73de8-5dcb-4872-9e27-a8c2036fa259
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Registros
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e63e923-7450-49b8-aefe-314a43975359
+		summarizeBy: none
+		sourceColumn: Registros
+
+		annotation SummarizationSetBy = Automatic
+
+	column Liquido
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: c7ebcf1f-507f-4585-9ced-cd5ea7a36ffd
+		summarizeBy: none
+		sourceColumn: Liquido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bruto
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: d667e144-2671-4b9a-aa68-c8dc0c293aa3
+		summarizeBy: none
+		sourceColumn: Bruto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Devolucoes
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: c9c1d60a-c254-4977-94e8-663d4e3acc51
+		summarizeBy: none
+		sourceColumn: Devolucoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cobertura
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d9ffbe5-1b1e-4fdc-bcc7-63521970c9de
+		summarizeBy: none
+		sourceColumn: Cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mix
+		dataType: int64
+		formatString: 0
+		lineageTag: a523dd7b-bc7a-4092-ad3f-77e9d36e39be
+		summarizeBy: none
+		sourceColumn: Mix
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HistoricoV5 = m
+		mode: import
+		source =
+				let
+				    P = Table.SelectRows(DimPeriodoV5, each [Posicao] <> null),
+				    J = Table.NestedJoin(Fato111, {"Data"}, P, {"Posicao"}, "p", JoinKind.Inner),
+				    Expandir = Table.ExpandTableColumn(J, "p", {"Competencia"}, {"Competencia"}),
+				    Agrupar = Table.Group(Expandir, {"Competencia","RCA"}, {
+				        {"Registros", each Table.RowCount(_), Int64.Type},
+				        {"Liquido", each if Table.RowCount(_) = 1 then [Liquido]{0} else null, type nullable number},
+				        {"Bruto", each if Table.RowCount(_) = 1 then [Bruto]{0} else null, type nullable number},
+				        {"Devolucoes", each if Table.RowCount(_) = 1 and [Devolucao]{0} <> null and [DevAvulsa]{0} <> null then [Devolucao]{0} + [DevAvulsa]{0} else null, type nullable number},
+				        {"Cobertura", each if Table.RowCount(_) = 1 then [Cobertura]{0} else null, type nullable number},
+				        {"Mix", each if Table.RowCount(_) = 1 then [Mix]{0} else null, type nullable number}
+				    })
+				in
+				    Agrupar
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

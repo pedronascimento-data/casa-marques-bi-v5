@@ -1,0 +1,136 @@
+table DimData
+	lineageTag: 3d9160ae-65e2-4455-9844-cb9d9934d34f
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 65bd126c-f0f2-4246-8792-035dc7ee4f3e
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 64e76881-797d-420b-9381-8ae654b7a413
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: cc136045-b60a-4379-9850-eaf4241640ac
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Competencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2805749-5bcb-463c-90b3-4dcc49acd737
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AnoMes
+		dataType: string
+		lineageTag: d4099f1d-c9dd-45bf-a038-8f48af1757f5
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 628adfe9-73b8-4689-b746-10dcb8845660
+		summarizeBy: none
+		sourceColumn: SemanaInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DiaUtil
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 90083273-4e5d-4783-9b98-890da5174367
+		summarizeBy: none
+		sourceColumn: DiaUtil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data visual' = FORMAT(DimData[Data], "dd/MM/yyyy", "pt-BR")
+		dataType: string
+		lineageTag: c2ead3c9-483d-40da-9493-e0c1c1496c96
+		summarizeBy: none
+		sortByColumn: Data
+
+	column 'Semana visual' = FORMAT(DimData[SemanaInicio], "dd/MM/yyyy", "pt-BR")
+		dataType: string
+		lineageTag: b216f0ab-80c3-4630-988c-2ff2fab9d985
+		summarizeBy: none
+		sortByColumn: SemanaInicio
+
+	partition DimData = m
+		mode: import
+		source =
+				let
+				    Datas = List.RemoveNulls(
+				        List.Combine({
+				            Fato111[Data],
+				            Fato322[Data],
+				            Fato335[Data],
+				            FatoMetas[Competencia],
+				            Controle[Data]
+				        })
+				    ),
+				    Inicio = Date.StartOfYear(List.Min(Datas)),
+				    Fim = Date.EndOfYear(List.Max(Datas)),
+				    Lista = List.Dates(
+				        Inicio,
+				        Duration.Days(Fim - Inicio) + 1,
+				        #duration(1,0,0,0)
+				    ),
+				    Base = Table.TransformColumnTypes(
+				        Table.FromList(
+				            Lista,
+				            Splitter.SplitByNothing(),
+				            {"Data"}
+				        ),
+				        {{"Data", type date}}
+				    ),
+				    Ano = Table.AddColumn(Base,
+				        "Ano", each Date.Year([Data]), Int64.Type),
+				    Mes = Table.AddColumn(Ano,
+				        "Mes", each Date.Month([Data]), Int64.Type),
+				    Competencia = Table.AddColumn(Mes,
+				        "Competencia", each Date.StartOfMonth([Data]), type date),
+				    AnoMes = Table.AddColumn(Competencia,
+				        "AnoMes", each Date.ToText([Data], "yyyy-MM"), type text),
+				    Semana = Table.AddColumn(AnoMes,
+				        "SemanaInicio",
+				        each Date.StartOfWeek([Data], Day.Monday), type date),
+				    Util = Table.AddColumn(Semana,
+				        "DiaUtil",
+				        each Date.DayOfWeek([Data], Day.Monday) < 5
+				        and not List.Contains(Feriados[Data], [Data]),
+				        type logical)
+				in
+				    Util
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

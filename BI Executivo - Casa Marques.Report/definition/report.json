@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Casa_Marques___Executivo4007915341644577.json",
+      "reportVersionAtImport": {
+        "visual": "2.10.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Casa_Marques___Executivo4007915341644577.json",
+          "path": "Casa_Marques___Executivo4007915341644577.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "CasaMarques_Premium_1_20261215.png",
+          "path": "CasaMarques_Premium_1_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_2_20261215.png",
+          "path": "CasaMarques_Premium_2_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_3_20261215.png",
+          "path": "CasaMarques_Premium_3_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_4_20261215.png",
+          "path": "CasaMarques_Premium_4_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_5_20261215.png",
+          "path": "CasaMarques_Premium_5_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_6_20261215.png",
+          "path": "CasaMarques_Premium_6_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_7_20261215.png",
+          "path": "CasaMarques_Premium_7_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_8_20261215.png",
+          "path": "CasaMarques_Premium_8_20261215.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V41_09_20261216.png",
+          "path": "CasaMarques_Premium_V41_09_20261216.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V41_10_20261216.png",
+          "path": "CasaMarques_Premium_V41_10_20261216.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V50_11_V50.png",
+          "path": "CasaMarques_Premium_V50_11_V50.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V50_12_V50.png",
+          "path": "CasaMarques_Premium_V50_12_V50.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V50_13_V50.png",
+          "path": "CasaMarques_Premium_V50_13_V50.png",
+          "type": "Image"
+        },
+        {
+          "name": "CasaMarques_Premium_V50_14_V50.png",
+          "path": "CasaMarques_Premium_V50_14_V50.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

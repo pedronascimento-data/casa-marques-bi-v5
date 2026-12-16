@@ -1,0 +1,102 @@
+table DimPeriodoV5
+	lineageTag: 274df269-6ad7-48b5-80c5-3e95ad3a0191
+
+	column Competencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: c2109cc6-0a6d-4f32-a87d-9327d7248694
+		summarizeBy: none
+		sourceColumn: Competencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 63d2a5e7-e33a-45de-9748-6fae061a0d66
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 69e0ad9d-598b-418f-bce4-3b41c1e6bd77
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 9e77f621-53aa-4f11-b914-ff9969fbf6ff
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoTrim
+		dataType: string
+		lineageTag: 16299798-e0dc-4fe2-bf8b-01751b27ac92
+		summarizeBy: none
+		sourceColumn: AnoTrim
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posicao
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 3df5c022-10ab-4d16-8418-5f04266cc91e
+		summarizeBy: none
+		sourceColumn: Posicao
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column UltimoUtil
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9c42a654-1a40-43d0-b326-d3990082b002
+		summarizeBy: none
+		sourceColumn: UltimoUtil
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituacaoMes
+		dataType: string
+		lineageTag: e2b16358-7201-47bd-9420-b672e7636b6e
+		summarizeBy: none
+		sourceColumn: SituacaoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPeriodoV5 = m
+		mode: import
+		source =
+				let
+				    Datas = List.RemoveNulls(List.Combine({Fato111[Data],FatoMetas[Competencia]})),
+				    Inicio = if List.IsEmpty(Datas) then null else Date.StartOfMonth(List.Min(Datas)),
+				    Fim = if List.IsEmpty(Datas) then null else Date.StartOfMonth(List.Max(Datas)),
+				    Meses = Table.Distinct(Table.SelectColumns(Table.SelectRows(DimData, each Inicio <> null and [Competencia] >= Inicio and [Competencia] <= Fim), {"Competencia","Ano","Mes","AnoMes"})),
+				    Uteis = Table.Group(Table.SelectRows(DimData, each [DiaUtil] = true), {"Competencia"}, {{"UltimoUtil", each List.Max([Data]), type date}}),
+				    Registros = Table.Distinct(Table.SelectColumns(Table.SelectRows(Controle, each [Rotina] = "111" and [Data] <> null), {"Data"})),
+				    Posicoes = Table.Distinct(Table.SelectColumns(Table.SelectRows(Fato111, each [Data] <> null), {"Data"})),
+				    Verificadas = Table.RemoveColumns(Table.NestedJoin(Posicoes, {"Data"}, Registros, {"Data"}, "Log", JoinKind.Inner), {"Log"}),
+				    Comp = Table.AddColumn(Verificadas, "Competencia", each Date.StartOfMonth([Data]), type date),
+				    Ultimas = Table.Group(Comp, {"Competencia"}, {{"Posicao", each List.Max([Data]), type date}}),
+				    J1 = Table.ExpandTableColumn(Table.NestedJoin(Meses, {"Competencia"}, Ultimas, {"Competencia"}, "u", JoinKind.LeftOuter), "u", {"Posicao"}),
+				    J2 = Table.ExpandTableColumn(Table.NestedJoin(J1, {"Competencia"}, Uteis, {"Competencia"}, "d", JoinKind.LeftOuter), "d", {"UltimoUtil"}),
+				    Tri = Table.AddColumn(J2, "AnoTrim", each Text.From([Ano]) & " T" & Text.From(Date.QuarterOfYear([Competencia])), type text),
+				    Status = Table.AddColumn(Tri, "SituacaoMes", each if [Posicao] = null then "SEM 111" else if [UltimoUtil] <> null and [Posicao] >= [UltimoUtil] then "FECHADO" else "PARCIAL", type text)
+				in
+				    Status
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

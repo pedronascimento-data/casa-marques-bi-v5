@@ -1,0 +1,105 @@
+table Fato335
+	lineageTag: f3be915d-605e-4e69-a209-67c509803cc3
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18903bb7-cd07-4fae-81dc-b18e5eb0960c
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Pedido
+		dataType: string
+		lineageTag: 3a818bf3-637b-4518-aa2d-ab25c13b5826
+		summarizeBy: none
+		sourceColumn: Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 5d144eaf-b9a5-40f7-bb5f-1c87d9140502
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: ad63abdf-9f11-4d42-98c5-83ebbd2076c5
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column PedidoValor
+		dataType: double
+		lineageTag: 6a0750fe-9f5f-4300-b026-1aac928d1d66
+		summarizeBy: sum
+		sourceColumn: PedidoValor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Atendido
+		dataType: double
+		lineageTag: 8962cc47-fe64-4669-8ef6-c7827ff4f789
+		summarizeBy: sum
+		sourceColumn: Atendido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c270d2f-ccaf-4ecc-a535-b039d50834fc
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: e7d74623-a406-4a39-a948-1cd77a5304e3
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato335 = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="t_335", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Data", "Pedido", "Status", "Cliente",
+				        "PedidoValor", "Atendido", "RCA", "Nome"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each [Data] <> null and [Data] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Data", type date},
+				        {"Pedido", type text},
+				        {"Status", type text},
+				        {"Cliente", type text},
+				        {"PedidoValor", type number},
+				        {"Atendido", type number},
+				        {"RCA", Int64.Type},
+				        {"Nome", type text}
+				    }, "pt-BR"),
+				    StatusLimpo = Table.TransformColumns(Tipos, {
+				        {"Status", each Text.Upper(Text.Trim(_)), type text}
+				    })
+				in
+				    StatusLimpo
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

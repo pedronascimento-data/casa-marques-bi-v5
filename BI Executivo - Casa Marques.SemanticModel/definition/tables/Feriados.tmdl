@@ -1,0 +1,48 @@
+table Feriados
+	lineageTag: 2a6247e3-1d04-433b-931c-99a21311f6c6
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db19dfd0-ad05-4f20-ae67-0a124a7802d9
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: d9cacef2-1d23-46f6-a817-a7131a1632a4
+			defaultHierarchy: LocalDateTable_9938fe4d-6f22-4c96-bacc-f1391384786f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Motivo
+		dataType: string
+		lineageTag: e628f295-da3e-4c3d-a8e9-9768f65d5ce5
+		summarizeBy: none
+		sourceColumn: Motivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feriados = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="tFeriados", Kind="Table"]}[Data],
+				    Colunas = Table.SelectColumns(Origem, {
+				        "Data", "Motivo"
+				    }),
+				    Linhas = Table.SelectRows(Colunas, each
+				        [Data] <> null and [Data] <> ""),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				        {"Data", type date},
+				        {"Motivo", type text}
+				    }, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 841.99892831600357,
+            "y": 247.94133586414426
+          },
+          "nodeIndex": "Controle",
+          "nodeLineageTag": "a9adb235-a6fa-4f23-954b-f0e1df7e6881",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1058.5874980453,
+            "y": 679.87383352457789
+          },
+          "nodeIndex": "DimData",
+          "nodeLineageTag": "3d9160ae-65e2-4455-9844-cb9d9934d34f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 112.59975091662022
+          },
+          "nodeIndex": "DimRCA",
+          "nodeLineageTag": "258a2e99-848a-4ec3-9201-f1fb144720bb",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 573.04485336082394,
+            "y": 486.16085786608869
+          },
+          "nodeIndex": "Fato111",
+          "nodeLineageTag": "27c9d0b2-68bc-4a66-8ac0-41ae9b789142",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.85227490814225,
+            "y": -50
+          },
+          "nodeIndex": "Fato322",
+          "nodeLineageTag": "ee617b99-120c-45bb-94fc-4666d1776132",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 351.73183147778195,
+            "y": 838.27252470424582
+          },
+          "nodeIndex": "Fato335",
+          "nodeLineageTag": "f3be915d-605e-4e69-a209-67c509803cc3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 287.66855252242914,
+            "y": 342.01661872477348
+          },
+          "nodeIndex": "FatoMetas",
+          "nodeLineageTag": "1f550f23-f009-4df3-a701-25e7f2172eee",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1375.0448533608239,
+            "y": 516.136262352123
+          },
+          "nodeIndex": "Feriados",
+          "nodeLineageTag": "2a6247e3-1d04-433b-931c-99a21311f6c6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 40.0525547248832,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

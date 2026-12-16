@@ -1,0 +1,624 @@
+table InteligenciaRCA
+	lineageTag: 8a76bd16-baac-4f36-8729-b8479084a486
+
+	column RCA
+		dataType: int64
+		formatString: 0
+		lineageTag: c57108d5-67cd-497b-8a5b-1e2de76453f3
+		summarizeBy: none
+		sourceColumn: RCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: e22dc371-db54-463a-ad20-d8847e1815ff
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classe
+		dataType: string
+		lineageTag: 17d0eb8e-f631-4369-a453-e76f07d15a90
+		summarizeBy: none
+		sourceColumn: Classe
+		sortByColumn: ClasseSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ritmo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e8bf08ee-2847-429d-8b59-f5a8b1830341
+		summarizeBy: none
+		sourceColumn: Ritmo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acao
+		dataType: string
+		lineageTag: d0327400-1075-4287-bd69-85273296a55b
+		summarizeBy: none
+		sourceColumn: Acao
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaltaProporcional
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: c0c34dbc-23b1-4ba1-9d7f-8d49b1b257d5
+		summarizeBy: none
+		sourceColumn: FaltaProporcional
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoMensal
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: b20d6e0a-5cc8-46cb-8c72-4f545c2ba732
+		summarizeBy: none
+		sourceColumn: SaldoMensal
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaDiariaNecessaria
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 4f8eb9d9-d2bb-4085-9cef-9d723728182e
+		summarizeBy: none
+		sourceColumn: MetaDiariaNecessaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Liquido
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: f7165fb5-8e54-482a-a0bd-898502178d28
+		summarizeBy: none
+		sourceColumn: Liquido
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaMensal
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 9ef3f854-b93c-4b72-9ef7-fc93b87b4676
+		summarizeBy: none
+		sourceColumn: MetaMensal
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaProporcional
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: ebfd711b-ec0b-4b57-ae23-4e3e54a3abd2
+		summarizeBy: none
+		sourceColumn: MetaProporcional
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carteira
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 5403bed0-cb06-4141-ae0e-09ff22251073
+		summarizeBy: none
+		sourceColumn: Carteira
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoComCarteira
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 695e6500-d4a1-410a-9c5e-203a3e3ecd37
+		summarizeBy: none
+		sourceColumn: SaldoComCarteira
+
+		annotation SummarizationSetBy = Automatic
+
+	column MediaDiaria
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 15eb83e6-14bc-4118-b7c6-77a912c4d7b3
+		summarizeBy: none
+		sourceColumn: MediaDiaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conservador
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 4661b285-3961-4b36-8a1a-dab963633fc3
+		summarizeBy: none
+		sourceColumn: Conservador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 04f533e3-7e0d-410e-8004-54ae80236640
+		summarizeBy: none
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column Otimista
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 3f841be3-8d05-48ee-882c-cf798cc37223
+		summarizeBy: none
+		sourceColumn: Otimista
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtingimentoProjetado
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 849e1633-e7c9-433e-8913-38ba30ca7c70
+		summarizeBy: none
+		sourceColumn: AtingimentoProjetado
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaCobertura
+		dataType: double
+		formatString: #,##0
+		lineageTag: cfdaefd0-ce24-45a6-b276-28afd1925cd8
+		summarizeBy: none
+		sourceColumn: MetaCobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cobertura
+		dataType: double
+		formatString: #,##0
+		lineageTag: a0355d54-fc23-4d8c-b7a6-831b7fc1cd6f
+		summarizeBy: none
+		sourceColumn: Cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column RitmoCobertura
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9355bde6-42a2-40d5-b0a1-b05b6b42d8ff
+		summarizeBy: none
+		sourceColumn: RitmoCobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientesFaltantes
+		dataType: double
+		formatString: #,##0
+		lineageTag: f11328bc-17ac-41ca-90f4-bd2f8a25fbb8
+		summarizeBy: none
+		sourceColumn: ClientesFaltantes
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetaMix
+		dataType: double
+		formatString: #,##0
+		lineageTag: 09fe2a1e-d8e0-4c69-9b0a-0ecb6af9057e
+		summarizeBy: none
+		sourceColumn: MetaMix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mix
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7f417cf2-5e38-475a-8abd-458a6de0a3fd
+		summarizeBy: none
+		sourceColumn: Mix
+
+		annotation SummarizationSetBy = Automatic
+
+	column RitmoMix
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 39923ff4-5dc3-433c-9d88-f293f12cfe9a
+		summarizeBy: none
+		sourceColumn: RitmoMix
+
+		annotation SummarizationSetBy = Automatic
+
+	column MixFaltante
+		dataType: double
+		formatString: #,##0
+		lineageTag: 85a85ee2-d3d7-4b0d-a798-cf6a871aac43
+		summarizeBy: none
+		sourceColumn: MixFaltante
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bruto
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: c5c50cb5-406b-4153-ab04-307a074bddf8
+		summarizeBy: none
+		sourceColumn: Bruto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Devolucoes
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 8bfc6f86-1237-4b4b-a979-23df9be6a6bb
+		summarizeBy: none
+		sourceColumn: Devolucoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PctDevolucoes
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 14daead0-9772-41f3-9259-b8f1f05ebdcc
+		summarizeBy: none
+		sourceColumn: PctDevolucoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PedidosFL
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 3d367556-6037-425d-8eda-f91f7bd37a1b
+		summarizeBy: none
+		sourceColumn: PedidosFL
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtendidoFL
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 4b4d4739-d965-4a3d-bf53-5a7eb2c1b17d
+		summarizeBy: none
+		sourceColumn: AtendidoFL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PctAtendimento
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b7d38b75-46a7-4d99-95e0-4da98aac8613
+		summarizeBy: none
+		sourceColumn: PctAtendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtdBloqueados
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8a3baeaa-e2f9-4080-8a72-aae16c1ebcc7
+		summarizeBy: none
+		sourceColumn: QtdBloqueados
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorBloqueado
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 6e2efd16-2eb2-46e5-ace8-ca0b9f7a9c48
+		summarizeBy: none
+		sourceColumn: ValorBloqueado
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeltaAtual
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 79eda36e-eb70-47ff-8124-97f36581cd27
+		summarizeBy: none
+		sourceColumn: DeltaAtual
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeltaAnterior
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		lineageTag: 12955c48-af3f-44e7-b0c6-d51d9fe073fc
+		summarizeBy: none
+		sourceColumn: DeltaAnterior
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariacaoRitmo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c157321d-9f96-4217-863c-4ca6af11eaa8
+		summarizeBy: none
+		sourceColumn: VariacaoRitmo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tendencia
+		dataType: string
+		lineageTag: 6e8a5c47-ba31-440e-a6f6-3d5164784798
+		summarizeBy: none
+		sourceColumn: Tendencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alertas
+		dataType: string
+		lineageTag: de507185-88d5-41c7-8424-15f447bd9421
+		summarizeBy: none
+		sourceColumn: Alertas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status111
+		dataType: string
+		lineageTag: 298a88c1-935f-494c-82a2-843cb9ab00a8
+		summarizeBy: none
+		sourceColumn: Status111
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status322
+		dataType: string
+		lineageTag: 19435033-9a89-406b-a79b-005f763f1d11
+		summarizeBy: none
+		sourceColumn: Status322
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status335
+		dataType: string
+		lineageTag: 71ef4f1e-320c-4e90-8f12-96232079d3fb
+		summarizeBy: none
+		sourceColumn: Status335
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusMeta
+		dataType: string
+		lineageTag: 67423dfa-91f3-4879-a0e6-6865bf82f421
+		summarizeBy: none
+		sourceColumn: StatusMeta
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrupoPrioridade
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 74a6f8dd-0ac9-4b0b-aeb1-1a8c77848a11
+		summarizeBy: none
+		sourceColumn: GrupoPrioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemPrioridade
+		dataType: int64
+		formatString: 0
+		lineageTag: db0b8cd5-0e1b-48d9-9a14-3a6064a3bd4e
+		summarizeBy: none
+		sourceColumn: OrdemPrioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desempate
+		dataType: double
+		formatString: "R$" #,##0.00;"R$" -#,##0.00;"R$" 0.00
+		isHidden
+		lineageTag: b724b442-2f50-4187-ac40-e36633fddc87
+		summarizeBy: none
+		sourceColumn: Desempate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: ab0c9b4f-3429-4249-b55c-6c6aa211b911
+		summarizeBy: none
+		sourceColumn: Referencia
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Representante
+		dataType: string
+		lineageTag: 1d7f9e67-4385-44c4-b822-e6987cbf2b62
+		summarizeBy: none
+		sourceColumn: Representante
+
+		annotation SummarizationSetBy = Automatic
+
+	column RCAcurto
+		dataType: string
+		lineageTag: f43ac7ab-f903-4dcd-a4da-80ea34d18a42
+		summarizeBy: none
+		sourceColumn: RCAcurto
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemExibicao
+		dataType: string
+		lineageTag: 95c87ba0-9731-4de0-973e-3127b74a0487
+		summarizeBy: none
+		sourceColumn: OrdemExibicao
+		sortByColumn: OrdemSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemSort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6807d1e9-2139-4e42-a874-f53310b4178f
+		summarizeBy: none
+		sourceColumn: OrdemSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClasseSort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 95a79ed7-2f48-47ba-9216-ed284656a926
+		summarizeBy: none
+		sourceColumn: ClasseSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InteligenciaRCA = m
+		mode: import
+		source =
+				let
+				    Origem = FonteExcel{[Item="tInteligenciaRCA", Kind="Table"]}[Data],
+				    Campos = Table.SelectColumns(Origem, {"Código RCA",
+				        "Nome RCA",
+				        "Classe financeira",
+				        "Ritmo financeiro",
+				        "Ação prioritária",
+				        "Falta meta proporcional",
+				        "Saldo meta mensal",
+				        "Meta diária necessária",
+				        "Faturamento líquido",
+				        "Meta mensal",
+				        "Meta proporcional",
+				        "Carteira",
+				        "Saldo com carteira",
+				        "Média diária",
+				        "Projeção conservadora",
+				        "Projeção base",
+				        "Projeção otimista",
+				        "Atingimento projetado base",
+				        "Meta cobertura",
+				        "Cobertura",
+				        "Ritmo cobertura",
+				        "Clientes faltantes",
+				        "Meta mix",
+				        "Mix",
+				        "Ritmo mix",
+				        "Mix faltante",
+				        "Bruto",
+				        "Devoluções",
+				        "Percentual devoluções",
+				        "Valor pedidos F/L",
+				        "Atendido F/L",
+				        "Percentual atendimento",
+				        "Pedidos bloqueados",
+				        "Valor pedido bloqueado",
+				        "Delta último dia útil",
+				        "Delta dia útil anterior",
+				        "Variação ritmo",
+				        "Tendência",
+				        "Outros alertas",
+				        "Situação 111",
+				        "Situação 322",
+				        "Situação 335",
+				        "Situação meta",
+				        "Grupo de prioridade",
+				        "Ordem de prioridade",
+				        "Desempate"}),
+				    Renomear = Table.RenameColumns(Campos, {{"Código RCA", "RCA"},
+				        {"Nome RCA", "Nome"},
+				        {"Classe financeira", "Classe"},
+				        {"Ritmo financeiro", "Ritmo"},
+				        {"Ação prioritária", "Acao"},
+				        {"Falta meta proporcional", "FaltaProporcional"},
+				        {"Saldo meta mensal", "SaldoMensal"},
+				        {"Meta diária necessária", "MetaDiariaNecessaria"},
+				        {"Faturamento líquido", "Liquido"},
+				        {"Meta mensal", "MetaMensal"},
+				        {"Meta proporcional", "MetaProporcional"},
+				        {"Saldo com carteira", "SaldoComCarteira"},
+				        {"Média diária", "MediaDiaria"},
+				        {"Projeção conservadora", "Conservador"},
+				        {"Projeção base", "Base"},
+				        {"Projeção otimista", "Otimista"},
+				        {"Atingimento projetado base", "AtingimentoProjetado"},
+				        {"Meta cobertura", "MetaCobertura"},
+				        {"Ritmo cobertura", "RitmoCobertura"},
+				        {"Clientes faltantes", "ClientesFaltantes"},
+				        {"Meta mix", "MetaMix"},
+				        {"Ritmo mix", "RitmoMix"},
+				        {"Mix faltante", "MixFaltante"},
+				        {"Devoluções", "Devolucoes"},
+				        {"Percentual devoluções", "PctDevolucoes"},
+				        {"Valor pedidos F/L", "PedidosFL"},
+				        {"Atendido F/L", "AtendidoFL"},
+				        {"Percentual atendimento", "PctAtendimento"},
+				        {"Pedidos bloqueados", "QtdBloqueados"},
+				        {"Valor pedido bloqueado", "ValorBloqueado"},
+				        {"Delta último dia útil", "DeltaAtual"},
+				        {"Delta dia útil anterior", "DeltaAnterior"},
+				        {"Variação ritmo", "VariacaoRitmo"},
+				        {"Tendência", "Tendencia"},
+				        {"Outros alertas", "Alertas"},
+				        {"Situação 111", "Status111"},
+				        {"Situação 322", "Status322"},
+				        {"Situação 335", "Status335"},
+				        {"Situação meta", "StatusMeta"},
+				        {"Grupo de prioridade", "GrupoPrioridade"},
+				        {"Ordem de prioridade", "OrdemPrioridade"}}),
+				    Limpar = Table.TransformColumns(Renomear, List.Transform(Table.ColumnNames(Renomear), each {_, (v) => if v = null or (Value.Is(v, type text) and Text.Trim(v) = "") then null else v})),
+				    Linhas = Table.SelectRows(Limpar, each [RCA] <> null),
+				    Tipos = Table.TransformColumnTypes(Linhas, {
+				                {"RCA", Int64.Type},
+				                {"Nome", type text},
+				                {"Classe", type text},
+				                {"Ritmo", type number},
+				                {"Acao", type text},
+				                {"FaltaProporcional", type number},
+				                {"SaldoMensal", type number},
+				                {"MetaDiariaNecessaria", type number},
+				                {"Liquido", type number},
+				                {"MetaMensal", type number},
+				                {"MetaProporcional", type number},
+				                {"Carteira", type number},
+				                {"SaldoComCarteira", type number},
+				                {"MediaDiaria", type number},
+				                {"Conservador", type number},
+				                {"Base", type number},
+				                {"Otimista", type number},
+				                {"AtingimentoProjetado", type number},
+				                {"MetaCobertura", type number},
+				                {"Cobertura", type number},
+				                {"RitmoCobertura", type number},
+				                {"ClientesFaltantes", type number},
+				                {"MetaMix", type number},
+				                {"Mix", type number},
+				                {"RitmoMix", type number},
+				                {"MixFaltante", type number},
+				                {"Bruto", type number},
+				                {"Devolucoes", type number},
+				                {"PctDevolucoes", type number},
+				                {"PedidosFL", type number},
+				                {"AtendidoFL", type number},
+				                {"PctAtendimento", type number},
+				                {"QtdBloqueados", Int64.Type},
+				                {"ValorBloqueado", type number},
+				                {"DeltaAtual", type number},
+				                {"DeltaAnterior", type number},
+				                {"VariacaoRitmo", type number},
+				                {"Tendencia", type text},
+				                {"Alertas", type text},
+				                {"Status111", type text},
+				                {"Status322", type text},
+				                {"Status335", type text},
+				                {"StatusMeta", type text},
+				                {"GrupoPrioridade", Int64.Type},
+				                {"OrdemPrioridade", Int64.Type},
+				                {"Desempate", type number}
+				    }, "pt-BR"),
+				    Controle = ControleV4{0},
+				    ValidaData = Controle[Referencia] <> null and Controle[Referencia] = Controle[ReferenciaPainel],
+				    SemDataInconsistente = if ValidaData then Tipos else Table.FirstN(Tipos, 0),
+				    Ref = Table.AddColumn(SemDataInconsistente, "Referencia", each Controle[Referencia], type date),
+				    Representa = Table.AddColumn(Ref, "Representante", each Text.From([RCA]) & " | " & [Nome], type text),
+				    Curto = Table.AddColumn(Representa, "RCAcurto", each Text.From([RCA]) & " | " & Text.Combine(List.FirstN(List.Select(Text.Split([Nome], " "), each _ <> ""), 2), " "), type text),
+				    Ordem = Table.AddColumn(Curto, "OrdemExibicao", each if [OrdemPrioridade] = null then "Sem fila" else Text.PadStart(Text.From([OrdemPrioridade]), 2, "0"), type text),
+				    OrdemSort = Table.AddColumn(Ordem, "OrdemSort", each if [OrdemPrioridade] = null then 999999 else [OrdemPrioridade], Int64.Type),
+				    ClasseSort = Table.AddColumn(OrdemSort, "ClasseSort", each let p = List.PositionOf({"CRÍTICO","ALTO RISCO","ATENÇÃO","NO RITMO","SUPERAÇÃO","SEM META","SEM 111","META DUPLICADA","SEM RITMO","PARÂMETROS INVÁLIDOS"}, [Classe]) in if p < 0 then 99 else p+1, Int64.Type)
+				in
+				    ClasseSort
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

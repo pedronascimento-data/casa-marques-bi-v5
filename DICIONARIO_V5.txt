@@ -1,0 +1,84 @@
+CASA MARQUES | DICIONÁRIO DE INDICADORES V5.0
+Todos os dados vêm do XLSM usado diariamente. O histórico não exige
+importar arquivos adicionais nem gravar uma segunda base por dia.
+
+DIRETORIA
+Os principais valores são os cálculos gerais homologados da CENTRAL/V4,
+incluindo todos os RCAs quando a origem geral assim os contém. O score
+consulta somente a fotografia de RCAs ativos. O painel é fixo; seleção
+de gráficos não altera os cartões gerais. Ações abertas/vencidas são
+restritas à competência da referência da CENTRAL. Cenário realista V4
+não soma carteira, evitando dupla contagem. O saldo é a falta para
+atingir a meta mensal, limitado a zero após superação.
+
+HISTÓRICO
+Origem: t_111 (posições acumuladas) + tLog (importação 111) + tMetas
+(metas mensais) + tFeriados (calendário) + tRCA (cadastro).
+Uma posição global por mês: maior data existente na 111 com log 111.
+Em cada mês todos os RCAs são lidos naquela mesma data, nunca na sua
+última data individual. Uma linha por RCA/data é esperada; duplicidades
+ou líquidos ausentes tornam o resultado indisponível no escopo afetado.
+FECHADO: posição 111 disponível no último dia útil cadastrado ou depois;
+não implica atestado contábil de fechamento. PARCIAL: posição anterior.
+SEM 111: competência sem posição documentada. O intervalo começa no
+primeiro mês da base/metas e termina no último; lacunas são mantidas.
+Faturamento disponível: soma dos líquidos das posições mensais. Se
+houver meses sem posição, o cartão MESES COM BASE / SELEÇÃO revela isso.
+Meta: soma de metas positivas na seleção; duplicidade positiva por
+RCA/competência invalida o total em vez de contá-la duas vezes. % meta
+só aparece quando todos os meses selecionados têm posição e meta.
+Devoluções: soma 111 Devolucao + DevAvulsa. % devolução = devoluções /
+bruto, não média de percentuais.
+Cobertura/mix: posição acumulada no mês; não somar entre meses ou anos,
+pois não representam clientes ou produtos distintos no intervalo maior.
+Meses meta atingida: meses FECHADOS com líquido / meta >= 100%.
+Crescimento = (líquido atual - líquido anterior) / líquido anterior.
+Mês anterior e mesmo mês no ano anterior exigem uma única competência
+FECHADA. Trimestre exige os 3 meses completos do trimestre, e ano exige
+os 12 meses completos do ano. O período anterior equivalente também
+deve ter os meses fechados com posição e líquido total positivo.
+Filtros de RCA aplicam-se às posições e metas; ausência de um registro
+de RCA em determinada data não é convertida em zero. Comparações
+dependem da cobertura do arquivo original e do calendário correto.
+O total de faturamento em vários meses usa as posições que realmente
+existem, não assume que o período não importado teve vendas zero.
+
+SCORECARD (fotografia na referência V4; não é histórico de notas)
+Nota de 0 a 100 para o RCA ativo. Peso padrão inicial:
+Faturamento (50%): 100 x máximo(0, mínimo(1, ritmo financeiro)).
+Cobertura (20%): mesmo cálculo com ritmo de cobertura.
+Mix (20%): mesmo cálculo com ritmo de mix.
+Os ritmos usam meta proporcional aos dias úteis, já calculada na V4.
+Devoluções (5%): 100 pontos se percentual <= limite (inicial 3%).
+Acima do limite: 100 x limite / percentual de devoluções.
+Atendimento F/L (5%): 100 x mínimo(1, percentual atendimento / mínimo
+de atendimento; limite inicial 90%).
+Nota = soma dos cinco pontos x seus respectivos pesos.
+Pesos ou limites inválidos impedem nota. Dado ausente impede nota;
+zero efetivamente medido permanece válido, respeitados os denominadores.
+Sem meta positiva, sem 111, meta duplicada, sem ritmo ou V4 inválida
+impedem nota. Para cobertura/mix e qualidade, base ausente dá motivo
+específico. RCAs sem nota não entram na média nem no ranking.
+Média = média aritmética das notas aptas, sem ponderação por faturamento.
+Ranking denso geral entre ativos aptos; empate mantém a mesma posição.
+Pontuações médias por critério usam os mesmos RCAs aptos à nota final.
+
+PLANO DE AÇÃO
+tAcoesV5: ID numérico, Competencia, RCA, Nome, Abertura, Origem,
+Prioridade (fila V4), Tema, Acao, Responsavel, Prazo, Status, Conclusao,
+Resultado, Referencia e ChaveOrigem (gerada e protegida).
+O BI calcula situação na data de última atualização: revisar ID
+(inclusive duplicado), revisar status, cadastro incompleto, revisar
+abertura, revisar RCA, informar motivo de cancelamento, sem
+responsável/prazo, revisar prazo ou conclusão, vencida, vence hoje,
+pendente, em andamento, concluída, cancelada.
+Abertas = status PENDENTE/EM ANDAMENTO informado. Vencidas = abertas
+com prazo anterior à atualização; ação sem responsável mas com prazo
+vencido pode integrar ambas as contagens de revisão e vencimento.
+Concluídas válidas exigem competência, RCA válido ou geral,
+abertura, tema, ação, responsável, prazo coerente, conclusão entre
+abertura e atualização, e resultado preenchido. Cancelamento exige
+motivo no Resultado. % conclusão = válidas / (válidas + abertas);
+canceladas e fechamentos inválidos ficam de fora desse denominador.
+Filtros usam a carteira de ações (inclusive RCAs desligados preservados).
+O histórico de ações permanece no XLSM e é atualizado por refresh.

@@ -1,0 +1,92 @@
+CASA MARQUES | INTELIGÊNCIA COMERCIAL
+V5.0 DEFINITIVA — SISTEMA INTEGRADO DE GESTÃO
+16/12/2026
+
+ATENÇÃO: pacote de atualização da solução homologada V4.1.
+Não substitua a planilha XLSM operacional por uma cópia antiga. O pacote
+não contém um XLSM novo: preserva as importações, macros, dados e histórico
+do arquivo real da empresa. O módulo V5 acrescenta apenas duas abas.
+
+INSTALAÇÃO ÚNICA — EXCEL DESKTOP PARA WINDOWS
+1. Extraia a pasta inteira do ZIP para um local definitivo.
+2. Abra o seu arquivo XLSM homologado, no caminho original.
+3. Alt+F11 > selecione o projeto da planilha > Arquivo > Importar arquivo
+   (Ctrl+M) > CM_Gestao_V50.bas. Não remova módulos anteriores.
+4. Alt+Q > Alt+F8 > CM50_InstalarGestao > Executar. Confirme a instalação.
+   Será criado um backup ao lado da planilha antes de criar as abas.
+5. Confira PARAM V5 e PLANO DE ACAO. O módulo salva o XLSM. A instalação
+   reconhece as tabelas existentes e não as recria nem apaga registros.
+   Ao reimportar rotinas, o VBA original volta a proteger abas. Clique
+   LIBERAR CAMPOS em uma das novas abas para liberar somente os campos
+   permitidos. Use VALIDAR E SALVAR ao terminar.
+6. No Excel, atualize 111/322/335 e INTELIGENCIA V4 normalmente; recalcule
+   e salve antes de carregar o BI.
+
+INSTALAÇÃO ÚNICA — POWER BI DESKTOP
+7. Abra o projeto BI Executivo - Casa Marques.pbip contido nesta pasta.
+   Mantenha as pastas .Report e .SemanticModel próximas do arquivo.
+8. O caminho da fonte V4.1 foi preservado:
+   H:\Meu Drive\CENTRAL DE ANALISE COMERCIAL\Analise Comercial - C Marques.xlsm
+   Se seu caminho local for diferente, ajuste CaminhoArquivo no editor
+   Transformar dados e aplique. Não use uma cópia antiga do XLSM.
+9. Clique Atualizar. Confira as páginas 11, 12, 13 e 14.
+10. Na aba DISTRIBUICAO V3, use VINCULAR PROJETO BI para escolher o novo
+    PBIP. Mantenha os arquivos anteriores como backup.
+    Não exige Power BI Pro. A atualização é local/manual.
+
+ROTINA DE TRABALHO
+- Importar rotinas na CENTRAL, preencher metas e calendário, atualizar
+  a análise V4, salvar o XLSM e atualizar o Power BI.
+- Em PLANO DE ACAO, use GERAR PRIORIDADES V4 quando quiser transformar
+  a fila vigente em rascunhos. Não é automático por importação. A ação
+  requer rotinas e parâmetros V4 válidos; cria backup e salva.
+- Preencha RESPONSAVEL, PRAZO, STATUS e, na conclusão, CONCLUSAO e RESULTADO.
+  Use NOVA AÇÃO para ações manuais. RCA 0 significa GERAL; para ação de RCA,
+  informe o código cadastrado; o BI identifica o nome no cadastro quando
+  a coluna Nome não for preenchida. ID e chave de origem são protegidos.
+- A geração evita duplicar uma prioridade já registrada para o mesmo
+  RCA, competência e texto de ação original (inclusive depois de editar
+  a descrição do rascunho). Se for necessário repetir uma intervenção,
+  crie uma nova ação manualmente. Registros antigos não são apagados.
+- Pesos do score em PARAM V5 são ajustáveis: cinco pesos positivos,
+  soma 100%; dois limites de qualidade entre 0% (exclusivo) e 100%.
+  Os valores iniciais são uma proposta ajustável, não metas de comissão.
+- Atualize o BI depois de editar ações ou parâmetros. A V5 não escreve de
+  volta no Excel por meio do Power BI, não envia PDFs automaticamente e
+  não publica informações internas.
+- Para compartilhar o resumo estratégico, use a página 11 Diretoria.
+  Preserve também os PDFs A4 individuais e gerais homologados no Excel.
+  A exportação nativa do BI para PDF pode incluir todas as páginas visíveis;
+  para um documento isolado, exporte o relatório e extraia a página 11
+  pelo visualizador de PDF. O PDF V4 da inteligência continua disponível.
+
+ESTRUTURA
+01 Visão Executiva          08 Qualidade
+02 Financeiro               09 Inteligência
+03 Desempenho RCA           10 Projeções
+04 Cobertura e Mix          11 Diretoria
+05 Operação Diária          12 Histórico
+06 Evolução                 13 Scorecard
+07 Relatório RCA             14 Plano de Ação
+201 medidas no modelo, sendo 140 anteriores preservadas e 61 novas.
+16 tabelas anteriores mais 5 novas tabelas: DimPeriodoV5, HistoricoV5,
+ParametrosV5, AcoesV5, ControleV5. 308 definições JSON de páginas/visuais
+validadas em relação aos esquemas locais usados na homologação anterior.
+A única mudança visual nas dez páginas anteriores é a fonte reduzida
+do navegador de páginas para acomodar as quatro novas abas.
+
+REGRAS E RASTREABILIDADE
+Consulte DICIONARIO_V5.txt. Os arquivos CONFERENCIA_SCORE_V5.csv e
+CONFERENCIA_HISTORICO_V5.csv apresentam os cálculos independentes sobre
+a fonte recebida (16/12/2026). São apenas conferência, não fontes do BI.
+
+LIMITES
+A base entregue contém posições de 14, 15 e 16/12/2026, apenas dezembro.
+Não há meses anteriores homologados para crescimento. Os indicadores
+crescerão com os dados efetivamente armazenados; não há dados inventados.
+Nenhum registro de ação foi preenchido artificialmente. Com as tabelas
+V5 recém-instaladas, a carteira de ações começa vazia. As 12 sugestões
+da fila V4 só entram se o usuário executar GERAR PRIORIDADES V4.
+A validação foi estrutural, visual simulada e por cálculo independente.
+Não foi possível executar o VBA no Excel Desktop nem o Power BI Desktop
+no ambiente de preparação. Faça o roteiro de homologação local.
