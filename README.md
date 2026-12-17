@@ -22,7 +22,7 @@ Projeto corporativo de Business Intelligence em formato Power BI Project (PBIP),
 
 ## Como abrir e atualizar
 
-1. Faça o clone do repositório privado, mantendo a estrutura das pastas.
+1. Faça o clone do repositório, mantendo a estrutura das pastas.
 2. Abra o arquivo PBIP no Power BI Desktop para Windows.
 3. Em **Transformar dados**, ajuste a consulta `CaminhoArquivo` se o caminho do seu XLSM for diferente do ambiente original.
 4. Use a planilha operacional homologada, importe as rotinas 111, 322 e 335, atualize os painéis e salve-a.
@@ -30,7 +30,7 @@ Projeto corporativo de Business Intelligence em formato Power BI Project (PBIP),
 
 ## Proteção de informações
 
-Este repositório deve permanecer privado. A planilha de produção, os arquivos XLS exportados do ERP, os CSVs com resultados reais, PDFs, backups e caches do Power BI não fazem parte do versionamento. A consulta exige acesso autorizado à fonte Excel. O filtro pessoal salvo em uma segmentação foi limpo nesta cópia para evitar a exposição de nomes de vendedores.
+Este repositório é público para apresentação da estrutura técnica do projeto, não para distribuição de dados comerciais. A planilha de produção, os arquivos XLS exportados do ERP, os CSVs com resultados reais, PDFs, backups e caches do Power BI não fazem parte do versionamento. A consulta exige acesso autorizado à fonte Excel. O filtro pessoal salvo em uma segmentação foi limpo nesta cópia para evitar a exposição de nomes de vendedores.
 
 Este repositório versiona o projeto e não publica o relatório interativo no Power BI Service. Não contém licença pública de distribuição. Preserve a confidencialidade das informações comerciais.
 
